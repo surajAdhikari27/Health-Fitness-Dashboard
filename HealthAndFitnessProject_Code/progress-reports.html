@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Progress Reports — HealthSync</title>
+
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+
+    <link href="style.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+    <div class="min-h-[1024px] flex bg-background text-on-background">
+
+        <aside class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface border-r border-border-subtle min-h-[1024px] sticky top-0 self-start">
+            <div class="p-6 flex flex-col gap-8">
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">ecg_heart</span>
+                    </div>
+                    <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="index.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="activity-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">directions_run</span>
+                        <span>Activity Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="fitness-goals.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">flag</span>
+                        <span>Fitness Goals</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="bmi-calculator.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">monitor_weight</span>
+                        <span>BMI Calculator</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="nutrition-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">restaurant</span>
+                        <span>Nutrition Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="workout-planner.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">fitness_center</span>
+                        <span>Workout Planner</span>
+                    </a>
+
+                    <a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="progress-reports.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">bar_chart</span>
+                        <span>Progress Reports</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="settings.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">settings</span>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-border-subtle flex items-center gap-3">
+                <img alt="Alex Morgan" class="w-10 h-10 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface truncate">Alex Morgan</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Pro Wellness</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <header class="h-16 bg-surface border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-on-surface hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').showModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                            <span>HealthSync</span>
+                            <span>/</span>
+                            <span class="text-primary">Progress Reports</span>
+                        </div>
+                        <h1 class="font-headline text-headline-sm text-on-surface leading-tight">Progress Reports</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted font-label text-label-md tabular-nums">
+                        <span aria-hidden="true" class="material-symbols-outlined text-body-md">calendar_today</span>
+                        <span>Nov 28, 2026</span>
+                    </span>
+
+                    <a class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-hover" href="settings.html">
+                        <img alt="Alex Morgan" class="w-8 h-8 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                        <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+                    </a>
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+                <!-- Header & Controls -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-headline text-headline-lg text-on-surface">Wellness Analytics &amp; Insights</h2>
+                        <p class="font-body text-body-md text-on-surface-muted">Comprehensive trends across activity, weight, calories, and goal consistency.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="inline-flex p-1 rounded-DEFAULT bg-surface border border-border-subtle">
+                            <button class="range-btn px-3 py-1.5 rounded-sm bg-secondary text-on-secondary font-label text-label-md" onclick="setRange('7d', this)" type="button">Last 7 days</button>
+                            <button class="range-btn px-3 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md" onclick="setRange('30d', this)" type="button">Last 30 days</button>
+                            <button class="range-btn px-3 py-1.5 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md" onclick="setRange('3m', this)" type="button">Last 3 months</button>
+                        </div>
+
+                        <button class="inline-flex items-center gap-2 px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90" onclick="downloadReport()" type="button">
+                            <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">download</span>
+                            <span>Download Report</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Top KPI Summary -->
+                <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6">
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm">
+                        <p class="font-label text-label-md text-on-surface-muted">Avg. Daily Steps</p>
+                        <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="kpi-steps">8,397</p>
+                        <p class="font-body text-body-sm text-primary mt-1">+6.4% vs prior period</p>
+                    </article>
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm">
+                        <p class="font-label text-label-md text-on-surface-muted">Avg. Calories Burned</p>
+                        <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="kpi-burn">487 kcal</p>
+                        <p class="font-body text-body-sm text-primary mt-1">On target</p>
+                    </article>
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm">
+                        <p class="font-label text-label-md text-on-surface-muted">Workout Consistency</p>
+                        <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="kpi-consistency">86%</p>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-1">18 of 21 planned days</p>
+                    </article>
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm">
+                        <p class="font-label text-label-md text-on-surface-muted">Weight Change</p>
+                        <p class="font-stat text-stat-md text-primary tabular-nums mt-1" id="kpi-weight">-0.6 kg</p>
+                        <p class="font-body text-body-sm text-on-surface-muted mt-1">Steady healthy pace</p>
+                    </article>
+                </section>
+
+                <!-- Charts Grid 1: Weekly Activity Bar Chart + Goal Achievement Donut -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                    <section class="lg:col-span-8 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-headline text-headline-md text-on-surface">Weekly &amp; Monthly Activity Report</h3>
+                                <p class="font-body text-body-sm text-on-surface-muted">Active minutes &amp; calorie burn comparison</p>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm">Demo Data</span>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-3 items-end h-52 pt-4 border-b border-border-subtle" id="report-bars">
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-accent" style="height: 68%;"></div>
+                            </div>
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-accent" style="height: 82%;"></div>
+                            </div>
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-accent" style="height: 58%;"></div>
+                            </div>
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-primary" style="height: 92%;"></div>
+                            </div>
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-accent" style="height: 76%;"></div>
+                            </div>
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-primary" style="height: 64%;"></div>
+                            </div>
+                            <div class="flex flex-col items-center justify-end h-full gap-1">
+                                <div class="w-full max-w-10 rounded-t-md bg-accent" style="height: 52%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-7 gap-3 text-center font-label text-label-md text-on-surface-muted">
+                            <span>Mon</span>
+                            <span>Tue</span>
+                            <span>Wed</span>
+                            <span>Thu</span>
+                            <span>Fri</span>
+                            <span>Sat</span>
+                            <span>Sun</span>
+                        </div>
+                    </section>
+
+                    <!-- Goal Achievement Rate Donut -->
+                    <section class="lg:col-span-4 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <div>
+                            <h3 class="font-headline text-headline-md text-on-surface">Goal Achievement Rate</h3>
+                            <p class="font-body text-body-sm text-on-surface-muted">Targets met across all categories</p>
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center py-2">
+                            <div class="relative w-40 h-40 flex items-center justify-center">
+                                <svg aria-label="Goal achievement donut" class="w-40 h-40 -rotate-90" viewbox="0 0 120 120">
+                                    <circle class="text-surface-subtle" cx="60" cy="60" fill="none" r="48" stroke="currentColor" stroke-width="12"></circle>
+                                    <circle class="text-primary" cx="60" cy="60" fill="none" id="report-goal-ring" r="48" stroke="currentColor" stroke-dasharray="247 302" stroke-linecap="round" stroke-width="12"></circle>
+                                </svg>
+
+                                <div class="absolute text-center">
+                                    <span class="font-stat text-stat-lg text-on-surface tabular-nums" id="report-goal-percent">82%</span>
+                                    <p class="font-label text-label-sm text-on-surface-muted">Achieved</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-3 pt-3 border-t border-border-subtle text-center">
+                            <div>
+                                <p class="font-label text-label-sm text-on-surface-muted">Completed</p>
+                                <p class="font-title text-title-md text-primary tabular-nums" id="report-goal-done">14 Goals</p>
+                            </div>
+                            <div>
+                                <p class="font-label text-label-sm text-on-surface-muted">In Progress</p>
+                                <p class="font-title text-title-md text-on-surface tabular-nums" id="report-goal-active">3 Goals</p>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Charts Grid 2: Weight Progress & Calorie Trends Line Charts -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+                    <section class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-headline text-headline-md text-on-surface">Weight Progress</h3>
+                                <p class="font-body text-body-sm text-on-surface-muted">Gradual trend toward 70.0 kg target</p>
+                            </div>
+                            <span class="font-label text-label-md text-primary tabular-nums">71.5 kg</span>
+                        </div>
+
+                        <svg aria-label="Weight progress line chart" class="w-full h-36" viewbox="0 0 480 150">
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="20" x2="460" y1="30" y2="30"></line>
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="20" x2="460" y1="80" y2="80"></line>
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="20" x2="460" y1="130" y2="130"></line>
+                            <polyline class="text-primary" fill="none" points="30,36 115,48 200,62 285,78 370,92 450,104" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+                            <circle class="text-primary" cx="450" cy="104" fill="currentColor" r="5"></circle>
+                        </svg>
+                    </section>
+
+                    <section class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h3 class="font-headline text-headline-md text-on-surface">Calorie Intake vs. Burn</h3>
+                                <p class="font-body text-body-sm text-on-surface-muted">Balanced daily energy expenditure</p>
+                            </div>
+                            <span class="font-label text-label-md text-on-surface-muted tabular-nums">Net: 1,713 kcal</span>
+                        </div>
+
+                        <svg aria-label="Calorie trends chart" class="w-full h-36" viewbox="0 0 480 150">
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="20" x2="460" y1="30" y2="30"></line>
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="20" x2="460" y1="80" y2="80"></line>
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="20" x2="460" y1="130" y2="130"></line>
+                            <polyline class="text-primary" fill="none" points="30,45 115,52 200,40 285,58 370,48 450,55" stroke="currentColor" stroke-linecap="round" stroke-width="3"></polyline>
+                            <polyline class="text-accent" fill="none" points="30,105 115,95 200,112 285,88 370,96 450,100" stroke="currentColor" stroke-linecap="round" stroke-width="3"></polyline>
+                        </svg>
+                    </section>
+                </div>
+
+                <!-- Progress & Motivation Section -->
+                <section class="bg-surface border border-border-subtle rounded-lg overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12 items-stretch">
+                    <div class="lg:col-span-5 relative min-h-60 bg-surface-subtle">
+                        <img alt="Athlete celebrating fitness progress outdoors" class="w-full h-full object-cover" src="assets/progress-celebration.jpg"/>
+                    </div>
+
+                    <div class="lg:col-span-7 p-6 lg:p-8 flex flex-col justify-between gap-5">
+                        <div>
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md">
+                                <span aria-hidden="true" class="material-symbols-outlined text-body-sm">emoji_events</span>
+                                <span>Milestones Unlocked</span>
+                            </span>
+
+                            <h3 class="font-headline text-headline-lg text-on-surface mt-3">Every Step Counts.</h3>
+                            <p class="font-body text-body-md text-on-surface-muted mt-1">Your consistency is creating a healthier you.</p>
+                        </div>
+
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex flex-col items-center text-center gap-2 hover:border-primary transition-colors">
+                                <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">local_fire_department</span>
+                                </span>
+                                <span class="font-label text-label-md text-on-surface">7-Day Streak</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex flex-col items-center text-center gap-2 hover:border-primary transition-colors">
+                                <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">verified</span>
+                                </span>
+                                <span class="font-label text-label-md text-on-surface">Goal Achiever</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex flex-col items-center text-center gap-2 hover:border-primary transition-colors">
+                                <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">directions_run</span>
+                                </span>
+                                <span class="font-label text-label-md text-on-surface">Active Lifestyle</span>
+                            </div>
+
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex flex-col items-center text-center gap-2 hover:border-primary transition-colors">
+                                <span class="w-10 h-10 rounded-full bg-secondary text-on-secondary flex items-center justify-center">
+                                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">military_tech</span>
+                                </span>
+                                <span class="font-label text-label-md text-on-surface">Fitness Champion</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <dialog class="m-0 mr-auto h-full max-h-full w-72 bg-surface text-on-surface border-r border-border-subtle p-5 backdrop:bg-on-surface/40" id="mobile-nav-drawer">
+        <div class="flex items-center justify-between mb-6">
+            <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+
+            <button aria-label="Close menu" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').close()" type="button">
+                <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">close</span>
+            </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="index.html">Overview</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="activity-tracker.html">Activity Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="fitness-goals.html">Fitness Goals</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="bmi-calculator.html">BMI Calculator</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="nutrition-tracker.html">Nutrition Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="workout-planner.html">Workout Planner</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="progress-reports.html">Progress Reports</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="settings.html">Settings</a>
+        </nav>
+    </dialog>
+
+    <div aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-on-surface text-surface font-label text-label-md shadow-lg" id="toast" role="status"></div>
+
+    <script src="js/common.js"></script>
+    <script src="js/progress-reports.js"></script>
+    <script src="js/connect.js"></script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Activity Tracker — HealthSync</title>
+
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+
+    <link href="style.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+
+    <div class="min-h-[1024px] flex bg-background text-on-background">
+
+        <!-- Desktop Sidebar -->
+        <aside class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface border-r border-border-subtle min-h-[1024px] sticky top-0 self-start">
+
+            <div class="p-6 flex flex-col gap-8">
+
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">ecg_heart</span>
+                    </div>
+                    <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="index.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change" href="activity-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">directions_run</span>
+                        <span>Activity Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="fitness-goals.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">flag</span>
+                        <span>Fitness Goals</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="bmi-calculator.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">monitor_weight</span>
+                        <span>BMI Calculator</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="nutrition-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">restaurant</span>
+                        <span>Nutrition Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="workout-planner.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">fitness_center</span>
+                        <span>Workout Planner</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="progress-reports.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">bar_chart</span>
+                        <span>Progress Reports</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change" href="settings.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">settings</span>
+                        <span>Settings</span>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-border-subtle flex flex-col gap-3">
+
+                <div class="flex items-center gap-3 px-2">
+                    <img alt="Alex Morgan" class="w-10 h-10 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                    <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface truncate">Alex Morgan</p>
+                        <p class="font-body text-body-sm text-on-surface-muted truncate">Pro Wellness</p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+
+                    <a class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:bg-surface-hover font-label text-label-md" href="settings.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-body-md">manage_accounts</span>
+                        <span>Account</span>
+                    </a>
+
+                    <button class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted hover:text-danger hover:bg-danger-container font-label text-label-md" onclick="signOut()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined text-body-md">logout</span>
+                        <span>Logout</span>
+                    </button>
+
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <header class="h-16 bg-surface border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+
+                <div class="flex items-center gap-3 min-w-0">
+
+                    <button aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-on-surface hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').showModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                            <span>HealthSync</span>
+                            <span>/</span>
+                            <span class="text-primary">Activity Tracker</span>
+                        </div>
+                        <h1 class="font-headline text-headline-sm text-on-surface leading-tight">Activity Tracker</h1>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                    <div class="hidden md:block w-64">
+                        <div class="relative flex items-center">
+                            <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted absolute left-3 pointer-events-none text-headline-sm">search</span>
+                            <input class="w-full pl-9 pr-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface border border-border-subtle font-body text-body-sm placeholder:text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="activity-search" oninput="renderTable()" placeholder="Filter activities..." type="search"/>
+                        </div>
+                    </div>
+
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted font-label text-label-md tabular-nums">
+                        <span aria-hidden="true" class="material-symbols-outlined text-body-md">calendar_today</span>
+                        <span>Nov 28, 2026</span>
+                    </span>
+
+                    <a class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-hover" href="settings.html">
+                        <img alt="Alex Morgan" class="w-8 h-8 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                        <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+                    </a>
+
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+                <!-- Header Action Row -->
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                    <div>
+                        <h2 class="font-headline text-headline-lg text-on-surface">Daily Movement &amp; Activity Log</h2>
+                        <p class="font-body text-body-md text-on-surface-muted">Track steps, distance, active minutes, and logged workouts.</p>
+                    </div>
+
+                    <button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors self-start sm:self-auto" onclick="openActivityModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">add</span>
+                        <span>Add Activity</span>
+                    </button>
+
+                </div>
+
+                <!-- 4 Summary Cards -->
+                <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 items-stretch">
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-label text-label-md text-on-surface-muted">Daily Steps</p>
+                            <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="activity-steps">7,250</p>
+                            <p class="font-body text-body-sm text-primary">73% of 10,000 goal</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-md bg-secondary text-on-secondary flex items-center justify-center">
+                            <span aria-hidden="true" class="material-symbols-outlined">directions_walk</span>
+                        </span>
+                    </article>
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-label text-label-md text-on-surface-muted">Calories Burned</p>
+                            <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="total-cals-stat">420 kcal</p>
+                            <p class="font-body text-body-sm text-primary">+12% vs yesterday</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-md bg-warning-container text-on-warning-container flex items-center justify-center">
+                            <span aria-hidden="true" class="material-symbols-outlined">local_fire_department</span>
+                        </span>
+                    </article>
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-label text-label-md text-on-surface-muted">Distance Covered</p>
+                            <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="activity-distance">5.4 km</p>
+                            <p class="font-body text-body-sm text-on-surface-muted">Walking &amp; Running</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-md bg-secondary text-on-secondary flex items-center justify-center">
+                            <span aria-hidden="true" class="material-symbols-outlined">route</span>
+                        </span>
+                    </article>
+
+                    <article class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex items-center justify-between gap-4">
+                        <div>
+                            <p class="font-label text-label-md text-on-surface-muted">Active Minutes</p>
+                            <p class="font-stat text-stat-md text-on-surface tabular-nums mt-1" id="total-mins-stat">45 min</p>
+                            <p class="font-body text-body-sm text-primary">75% of 60 min goal</p>
+                        </div>
+                        <span class="w-11 h-11 rounded-md bg-secondary text-on-secondary flex items-center justify-center">
+                            <span aria-hidden="true" class="material-symbols-outlined">timer</span>
+                        </span>
+                    </article>
+
+                </section>
+
+                <!-- Weekly & Monthly Activity Chart -->
+                <section class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-5">
+
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+                        <div>
+                            <h3 class="font-headline text-headline-md text-on-surface">Activity Trends</h3>
+                            <p class="font-body text-body-sm text-on-surface-muted">Calories burned across recent sessions</p>
+                        </div>
+
+                        <div class="inline-flex p-1 rounded-DEFAULT bg-surface-subtle border border-border-subtle self-start">
+                            <button class="period-tab px-3 py-1 rounded-sm bg-surface text-primary shadow-sm font-label text-label-md" onclick="renderActivityChart('weekly', this)" type="button">Weekly</button>
+                            <button class="period-tab px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md" onclick="renderActivityChart('monthly', this)" type="button">Monthly</button>
+                        </div>
+
+                    </div>
+
+                    <div class="grid grid-cols-7 gap-3 items-end h-48 pt-4 border-b border-border-subtle" id="activity-chart-bars"></div>
+
+                    <div class="grid grid-cols-7 gap-3 text-center font-label text-label-md text-on-surface-muted" id="activity-chart-labels"></div>
+
+                </section>
+
+                <!-- Activity History Table -->
+                <section class="flex flex-col gap-3">
+
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-headline text-headline-md text-on-surface">Activity History</h3>
+                        <span class="font-label text-label-md text-on-surface-muted tabular-nums" id="activity-count">5 entries</span>
+                    </div>
+
+                    <div class="bg-surface border border-border-subtle rounded-lg overflow-x-auto shadow-sm">
+
+                        <table class="w-full text-left border-collapse">
+
+                            <thead class="bg-surface-subtle border-b border-border-subtle">
+                                <tr>
+                                    <th class="px-5 py-3.5 font-label text-label-md text-on-surface-muted" scope="col">Activity</th>
+                                    <th class="px-5 py-3.5 font-label text-label-md text-on-surface-muted" scope="col">Type</th>
+                                    <th class="px-5 py-3.5 font-label text-label-md text-on-surface-muted" scope="col">Duration</th>
+                                    <th class="px-5 py-3.5 font-label text-label-md text-on-surface-muted" scope="col">Calories</th>
+                                    <th class="px-5 py-3.5 font-label text-label-md text-on-surface-muted" scope="col">Date</th>
+                                    <th class="px-5 py-3.5 font-label text-label-md text-on-surface-muted text-right" scope="col">Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody class="divide-y divide-border-subtle" id="activity-tbody"></tbody>
+
+                        </table>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+    </div>
+
+    <!-- Add / Edit Activity Modal -->
+    <dialog aria-labelledby="modal-title" class="w-full max-w-lg rounded-lg bg-surface text-on-surface border border-border-subtle shadow-xl p-0 backdrop:bg-on-surface/40" id="activity-modal">
+
+        <form onsubmit="saveActivity(event)">
+
+            <header class="flex items-start justify-between gap-4 px-6 py-5 border-b border-border-subtle">
+
+                <div>
+                    <h2 class="font-headline text-headline-sm text-on-surface" id="modal-title">Add Activity</h2>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Record a completed workout or daily movement.</p>
+                </div>
+
+                <button aria-label="Close dialog" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover" onclick="document.getElementById('activity-modal').close()" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">close</span>
+                </button>
+
+            </header>
+
+            <div class="p-6 flex flex-col gap-4">
+
+                <input id="edit-index" type="hidden" value="-1"/>
+
+                <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Activity Name</span>
+                    <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="act-name" maxlength="120" placeholder="e.g., Sunset Tempo Run" required="" type="text"/>
+                </label>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Activity Type</span>
+                        <select class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="act-type">
+                            <option>Running</option>
+                            <option>Walking</option>
+                            <option>Cycling</option>
+                            <option>Strength Training</option>
+                            <option>Yoga</option>
+                            <option>Cardio</option>
+                        </select>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Date</span>
+                        <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="act-date" required="" type="date" value="2026-11-28"/>
+                    </label>
+
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Duration (minutes)</span>
+                        <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="act-duration" max="100000" min="1" placeholder="30" required="" type="number"/>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Calories Burned (kcal)</span>
+                        <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="act-calories" max="100000" min="1" placeholder="240" required="" type="number"/>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        Steps (optional)
+                        <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle text-body-md" id="act-steps" max="100000" min="0" type="number" value="0"/>
+                    </label>
+
+                </div>
+
+            </div>
+
+            <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-surface-subtle border-t border-border-subtle">
+
+                <button class="px-4 py-2 rounded-DEFAULT bg-surface text-on-surface border border-border-subtle font-label text-label-lg hover:bg-surface-hover" onclick="document.getElementById('activity-modal').close()" type="button">Cancel</button>
+
+                <button class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90" type="submit">Save Activity</button>
+
+            </footer>
+
+        </form>
+
+    </dialog>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog class="m-0 mr-auto h-full max-h-full w-72 bg-surface text-on-surface border-r border-border-subtle p-5 backdrop:bg-on-surface/40" id="mobile-nav-drawer">
+
+        <div class="flex items-center justify-between mb-6">
+
+            <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+
+            <button aria-label="Close menu" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').close()" type="button">
+                <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">close</span>
+            </button>
+
+        </div>
+
+        <nav class="flex flex-col gap-1">
+
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="index.html">Overview</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="activity-tracker.html">Activity Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="fitness-goals.html">Fitness Goals</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="bmi-calculator.html">BMI Calculator</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="nutrition-tracker.html">Nutrition Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="workout-planner.html">Workout Planner</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="progress-reports.html">Progress Reports</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg" href="settings.html">Settings</a>
+
+        </nav>
+
+    </dialog>
+
+    <div aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-on-surface text-surface font-label text-label-md shadow-lg" id="toast" role="status"></div>
+
+    <script src="js/common.js"></script>
+    <script src="js/activity-tracker.js"></script>
+    <script src="js/connect.js"></script>
+
+</body>
+</html>

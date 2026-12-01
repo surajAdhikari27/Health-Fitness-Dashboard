@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>BMI Calculator — HealthSync</title>
+
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+
+    <link href="style.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+
+    <div class="min-h-[1024px] flex bg-background text-on-background">
+
+        <aside class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface border-r border-border-subtle min-h-[1024px] sticky top-0 self-start">
+
+            <div class="p-6 flex flex-col gap-8">
+
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">ecg_heart</span>
+                    </div>
+                    <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="index.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="activity-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">directions_run</span>
+                        <span>Activity Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="fitness-goals.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">flag</span>
+                        <span>Fitness Goals</span>
+                    </a>
+
+                    <a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="bmi-calculator.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">monitor_weight</span>
+                        <span>BMI Calculator</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="nutrition-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">restaurant</span>
+                        <span>Nutrition Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="workout-planner.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">fitness_center</span>
+                        <span>Workout Planner</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="progress-reports.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">bar_chart</span>
+                        <span>Progress Reports</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="settings.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">settings</span>
+                        <span>Settings</span>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-border-subtle flex items-center gap-3">
+                <img alt="Alex Morgan" class="w-10 h-10 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface truncate">Alex Morgan</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Pro Wellness</p>
+                </div>
+            </div>
+
+        </aside>
+
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <header class="h-16 bg-surface border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+
+                <div class="flex items-center gap-3">
+
+                    <button aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-on-surface hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').showModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                            <span>HealthSync</span>
+                            <span>/</span>
+                            <span class="text-primary">BMI Calculator</span>
+                        </div>
+                        <h1 class="font-headline text-headline-sm text-on-surface leading-tight">BMI Calculator</h1>
+                    </div>
+
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted font-label text-label-md tabular-nums">
+                        <span aria-hidden="true" class="material-symbols-outlined text-body-md">calendar_today</span>
+                        <span>Nov 28, 2026</span>
+                    </span>
+
+                    <a class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-hover" href="settings.html">
+                        <img alt="Alex Morgan" class="w-8 h-8 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                        <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+                    </a>
+
+                </div>
+
+            </header>
+
+            <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+                <div>
+                    <h2 class="font-headline text-headline-lg text-on-surface">Body Mass Index &amp; Weight Trends</h2>
+                    <p class="font-body text-body-md text-on-surface-muted">Calculate your current BMI and monitor weight changes over time.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                    <!-- Calculator Input Card -->
+                    <section class="lg:col-span-5 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5">
+
+                        <form class="flex flex-col gap-4" onsubmit="calculateBmi(event)">
+
+                            <h3 class="font-headline text-headline-md text-on-surface">Your Measurements</h3>
+
+                            <div class="grid grid-cols-2 gap-4">
+
+                                <label class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-md text-on-surface">Height (cm)</span>
+                                    <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="bmi-height" max="250" min="80" required="" step="0.5" type="number" value="178"/>
+                                </label>
+
+                                <label class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-md text-on-surface">Weight (kg)</span>
+                                    <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="bmi-weight" max="250" min="25" required="" step="0.1" type="number" value="71.5"/>
+                                </label>
+
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+
+                                <label class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-md text-on-surface">Age</span>
+                                    <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="bmi-age" max="120" min="18" type="number" value="29"/>
+                                </label>
+
+                                <label class="flex flex-col gap-1.5">
+                                    <span class="font-label text-label-md text-on-surface">Gender (optional)</span>
+                                    <select class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="bmi-gender">
+                                        <option>Prefer not to say</option>
+                                        <option>Female</option>
+                                        <option>Male</option>
+                                        <option>Non-binary</option>
+                                    </select>
+                                </label>
+
+                            </div>
+
+                            <button class="mt-2 w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90" type="submit">
+                                <span>Calculate BMI</span>
+                            </button>
+
+                        </form>
+
+                        <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex items-start gap-2.5">
+                            <span aria-hidden="true" class="material-symbols-outlined text-on-surface-muted text-headline-sm shrink-0 mt-0.5">info</span>
+                            <p class="font-body text-body-sm text-on-surface-muted">BMI is a screening measure and not a complete medical assessment. Consult a healthcare professional for personalized evaluation.</p>
+                        </div>
+
+                    </section>
+
+                    <!-- Personalized Result Card -->
+                    <section class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-6">
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                            <div>
+                                <p class="font-label text-label-md text-on-surface-muted">Your Calculated BMI</p>
+                                <div class="flex items-baseline gap-3 mt-1">
+                                    <span class="font-display text-display-lg text-on-surface tabular-nums" id="bmi-value">22.6</span>
+                                    <span class="px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md" id="bmi-badge">Normal Weight</span>
+                                </div>
+                            </div>
+
+                            <div class="text-left sm:text-right">
+                                <p class="font-label text-label-md text-on-surface-muted">Healthy Weight Range</p>
+                                <p class="font-title text-title-md text-on-surface tabular-nums mt-0.5" id="healthy-range">58.6 – 78.9 kg</p>
+                            </div>
+
+                        </div>
+
+                        <!-- Visual BMI Scale -->
+                        <div class="flex flex-col gap-3">
+
+                            <div class="relative pt-5">
+
+                                <div class="absolute top-0 -translate-x-1/2 flex flex-col items-center" id="bmi-marker" style="left: 42%;">
+                                    <span aria-hidden="true" class="material-symbols-outlined text-primary text-headline-sm">arrow_drop_down</span>
+                                </div>
+
+                                <div class="grid grid-cols-4 gap-1.5 h-3.5 rounded-full overflow-hidden">
+                                    <div class="bg-accent"></div>
+                                    <div class="bg-primary"></div>
+                                    <div class="bg-warning"></div>
+                                    <div class="bg-danger"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="grid grid-cols-4 gap-1.5 text-center font-label text-label-sm text-on-surface-muted">
+                                <div>
+                                    Underweight<br/>
+                                    <span class="tabular-nums">&lt; 18.5</span>
+                                </div>
+
+                                <div class="text-primary font-semibold">
+                                    Normal<br/>
+                                    <span class="tabular-nums">18.5 – 24.9</span>
+                                </div>
+
+                                <div>
+                                    Overweight<br/>
+                                    <span class="tabular-nums">25.0 – 29.9</span>
+                                </div>
+
+                                <div>
+                                    Obesity<br/>
+                                    <span class="tabular-nums">30.0+</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="p-4 rounded-md bg-secondary/50 border border-border-subtle">
+                            <h4 class="font-title text-title-md text-on-surface">Health Interpretation</h4>
+                            <p class="font-body text-body-md text-on-surface-muted mt-1" id="bmi-interpretation">Your BMI falls within the normal range (18.5–24.9). Maintaining regular physical activity and balanced nutrition supports long-term cardiovascular and metabolic health.</p>
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <!-- Weight History Chart -->
+                <section class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-4">
+
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="font-headline text-headline-md text-on-surface">Weight History</h3>
+                            <p class="font-body text-body-sm text-on-surface-muted">6-month trend (Demo Data)</p>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md tabular-nums">-2.3 kg since Jun</span>
+                    </div>
+
+                    <div class="w-full overflow-x-auto">
+
+                        <svg aria-label="Weight history line chart" class="w-full min-w-[520px] h-44" viewbox="0 0 720 180">
+
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="40" x2="690" y1="30" y2="30"></line>
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="40" x2="690" y1="85" y2="85"></line>
+                            <line class="text-border-subtle" stroke="currentColor" stroke-dasharray="4 4" x1="40" x2="690" y1="140" y2="140"></line>
+
+                            <polyline class="text-primary" fill="none" points="60,42 185,56 310,68 435,84 560,98 675,112" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"></polyline>
+
+                            <circle class="text-primary" cx="60" cy="42" fill="currentColor" r="5"></circle>
+                            <circle class="text-primary" cx="185" cy="56" fill="currentColor" r="5"></circle>
+                            <circle class="text-primary" cx="310" cy="68" fill="currentColor" r="5"></circle>
+                            <circle class="text-primary" cx="435" cy="84" fill="currentColor" r="5"></circle>
+                            <circle class="text-primary" cx="560" cy="98" fill="currentColor" r="5"></circle>
+                            <circle class="text-primary" cx="675" cy="112" fill="currentColor" r="6"></circle>
+
+                            <text class="fill-current text-on-surface-muted text-xs" text-anchor="middle" x="60" y="165">Jun (73.8)</text>
+                            <text class="fill-current text-on-surface-muted text-xs" text-anchor="middle" x="185" y="165">Jul (73.2)</text>
+                            <text class="fill-current text-on-surface-muted text-xs" text-anchor="middle" x="310" y="165">Aug (72.9)</text>
+                            <text class="fill-current text-on-surface-muted text-xs" text-anchor="middle" x="435" y="165">Sep (72.4)</text>
+                            <text class="fill-current text-on-surface-muted text-xs" text-anchor="middle" x="560" y="165">Oct (72.0)</text>
+                            <text class="fill-current text-primary font-semibold text-xs" text-anchor="middle" x="675" y="165">Nov (71.5)</text>
+
+                        </svg>
+
+                    </div>
+
+                </section>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <dialog class="m-0 mr-auto h-full max-h-full w-72 bg-surface text-on-surface border-r border-border-subtle p-5 backdrop:bg-on-surface/40" id="mobile-nav-drawer">
+
+        <div class="flex items-center justify-between mb-6">
+            <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+
+            <button aria-label="Close menu" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').close()" type="button">
+                <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">close</span>
+            </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="index.html">Overview</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="activity-tracker.html">Activity Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="fitness-goals.html">Fitness Goals</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="bmi-calculator.html">BMI Calculator</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="nutrition-tracker.html">Nutrition Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="workout-planner.html">Workout Planner</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="progress-reports.html">Progress Reports</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="settings.html">Settings</a>
+
+        </nav>
+
+    </dialog>
+
+    <script src="js/common.js"></script>
+    <script src="js/bmi-calculator.js"></script>
+    <script src="js/connect.js"></script>
+
+</body>
+</html>xc

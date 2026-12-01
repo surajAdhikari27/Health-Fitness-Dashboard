@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Nutrition Tracker — HealthSync</title>
+
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+
+    <link href="style.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+    <div class="min-h-[1024px] flex bg-background text-on-background">
+
+        <aside class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface border-r border-border-subtle min-h-[1024px] sticky top-0 self-start">
+            <div class="p-6 flex flex-col gap-8">
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">ecg_heart</span>
+                    </div>
+                    <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="index.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">dashboard</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="activity-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">directions_run</span>
+                        <span>Activity Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="fitness-goals.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">flag</span>
+                        <span>Fitness Goals</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="bmi-calculator.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">monitor_weight</span>
+                        <span>BMI Calculator</span>
+                    </a>
+
+                    <a aria-current="page" class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="nutrition-tracker.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">restaurant</span>
+                        <span>Nutrition Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="workout-planner.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">fitness_center</span>
+                        <span>Workout Planner</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="progress-reports.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">bar_chart</span>
+                        <span>Progress Reports</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg" href="settings.html">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">settings</span>
+                        <span>Settings</span>
+                    </a>
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-border-subtle flex items-center gap-3">
+                <img alt="Alex Morgan" class="w-10 h-10 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                <div class="min-w-0">
+                    <p class="font-title text-title-md text-on-surface truncate">Alex Morgan</p>
+                    <p class="font-body text-body-sm text-on-surface-muted truncate">Pro Wellness</p>
+                </div>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <header class="h-16 bg-surface border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+                <div class="flex items-center gap-3">
+                    <button aria-label="Open navigation menu" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-on-surface hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').showModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                            <span>HealthSync</span>
+                            <span>/</span>
+                            <span class="text-primary">Nutrition Tracker</span>
+                        </div>
+                        <h1 class="font-headline text-headline-sm text-on-surface leading-tight">Nutrition Tracker</h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted font-label text-label-md tabular-nums">
+                        <span aria-hidden="true" class="material-symbols-outlined text-body-md">calendar_today</span>
+                        <span>Nov 28, 2026</span>
+                    </span>
+
+                    <a class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-hover" href="settings.html">
+                        <img alt="Alex Morgan" class="w-8 h-8 rounded-full object-cover border border-border-subtle" src="assets/alex-morgan-avatar.jpg"/>
+                        <span class="hidden sm:inline font-label text-label-md text-on-surface">Alex</span>
+                    </a>
+                </div>
+            </header>
+
+            <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h2 class="font-headline text-headline-lg text-on-surface">Daily Nutrition &amp; Macros</h2>
+                        <p class="font-body text-body-md text-on-surface-muted">Monitor calorie intake, macronutrient balance, and meal logs.</p>
+                    </div>
+
+                    <button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90 self-start sm:self-auto" onclick="document.getElementById('food-modal').showModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">add</span>
+                        <span>Add Food Item</span>
+                    </button>
+                </div>
+
+                <!-- Top Summary + Donut Chart -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+                    <section class="lg:col-span-7 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5">
+                        <div class="flex items-start justify-between gap-4">
+                            <div>
+                                <p class="font-label text-label-md text-on-surface-muted">Daily Calorie Intake</p>
+                                <div class="flex items-baseline gap-2 mt-1">
+                                    <span class="font-stat text-stat-lg text-on-surface tabular-nums" id="cal-intake">1,640</span>
+                                    <span class="font-body text-body-md text-on-surface-muted tabular-nums">/ 2,200 kcal target</span>
+                                </div>
+                            </div>
+
+                            <div class="text-right">
+                                <p class="font-label text-label-md text-on-surface-muted">Remaining</p>
+                                <p class="font-stat text-stat-md text-primary tabular-nums mt-0.5" id="cal-remaining">560 kcal</p>
+                            </div>
+                        </div>
+
+                        <div class="w-full h-3 rounded-full bg-surface-subtle overflow-hidden">
+                            <div class="h-full rounded-full bg-primary" id="cal-bar" style="width: 75%;"></div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-4 pt-2">
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle">
+                                <p class="font-label text-label-md text-on-surface-muted">Protein</p>
+                                <p class="font-title text-title-md text-on-surface tabular-nums mt-1" id="macro-protein">112 g</p>
+                                <p class="font-label text-label-sm text-primary">Target: 140 g</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle">
+                                <p class="font-label text-label-md text-on-surface-muted">Carbohydrates</p>
+                                <p class="font-title text-title-md text-on-surface tabular-nums mt-1" id="macro-carbs">184 g</p>
+                                <p class="font-label text-label-sm text-on-surface-muted">Target: 240 g</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle">
+                                <p class="font-label text-label-md text-on-surface-muted">Fats</p>
+                                <p class="font-title text-title-md text-on-surface tabular-nums mt-1" id="macro-fat">52 g</p>
+                                <p class="font-label text-label-sm text-on-warning-container">Target: 70 g</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Macronutrient Donut Chart -->
+                    <section class="lg:col-span-5 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-4">
+                        <h3 class="font-headline text-headline-md text-on-surface">Macronutrient Distribution</h3>
+
+                        <div class="flex items-center justify-center gap-8">
+                            <div class="relative w-36 h-36 flex items-center justify-center shrink-0">
+                                <svg aria-label="Macronutrient donut chart" class="w-36 h-36 -rotate-90" viewbox="0 0 120 120">
+                                    <circle class="text-surface-subtle" cx="60" cy="60" fill="none" r="46" stroke="currentColor" stroke-width="14"></circle>
+                                    <circle class="text-primary" cx="60" cy="60" fill="none" id="donut-protein" r="46" stroke="currentColor" stroke-dasharray="92 289" stroke-dashoffset="0" stroke-width="14"></circle>
+                                    <circle class="text-accent" cx="60" cy="60" fill="none" id="donut-carbs" r="46" stroke="currentColor" stroke-dasharray="145 289" stroke-dashoffset="-92" stroke-width="14"></circle>
+                                    <circle class="text-warning" cx="60" cy="60" fill="none" id="donut-fat" r="46" stroke="currentColor" stroke-dasharray="52 289" stroke-dashoffset="-237" stroke-width="14"></circle>
+                                </svg>
+
+                                <div class="absolute text-center">
+                                    <p class="font-title text-title-md text-on-surface tabular-nums" id="donut-total-g">348 g</p>
+                                    <p class="font-label text-label-sm text-on-surface-muted">Total</p>
+                                </div>
+                            </div>
+
+                            <ul class="flex flex-col gap-3 font-body text-body-sm">
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-primary shrink-0"></span>
+                                    <span class="text-on-surface">Protein <strong class="tabular-nums" id="pct-p">32%</strong></span>
+                                </li>
+
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-accent shrink-0"></span>
+                                    <span class="text-on-surface">Carbs <strong class="tabular-nums" id="pct-c">53%</strong></span>
+                                </li>
+
+                                <li class="flex items-center gap-2.5">
+                                    <span class="w-3 h-3 rounded-full bg-warning shrink-0"></span>
+                                    <span class="text-on-surface">Fats <strong class="tabular-nums" id="pct-f">15%</strong></span>
+                                </li>
+                            </ul>
+                        </div>
+                    </section>
+                </div>
+
+                <!-- Meal Categories -->
+                <section class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start" id="meals-grid"></section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Food Modal -->
+    <dialog aria-labelledby="food-modal-heading" class="w-full max-w-lg rounded-lg bg-surface text-on-surface border border-border-subtle shadow-xl p-0 backdrop:bg-on-surface/40" id="food-modal">
+        <form onsubmit="addFood(event)">
+            <header class="flex items-start justify-between gap-4 px-6 py-5 border-b border-border-subtle">
+                <div>
+                    <h2 class="font-headline text-headline-sm text-on-surface" id="food-modal-heading">Add Food Item</h2>
+                    <p class="font-body text-body-sm text-on-surface-muted mt-0.5">Log a meal or snack to update your daily totals.</p>
+                </div>
+
+                <button aria-label="Close dialog" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover" onclick="document.getElementById('food-modal').close()" type="button">
+                    <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">close</span>
+                </button>
+            </header>
+
+            <div class="p-6 flex flex-col gap-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Meal Category</span>
+                        <select class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="f-meal">
+                            <option>Breakfast</option>
+                            <option>Lunch</option>
+                            <option>Dinner</option>
+                            <option>Snacks</option>
+                        </select>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Quantity</span>
+                        <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="f-qty" maxlength="120" placeholder="e.g., 1 bowl (250g)" required="" type="text"/>
+                    </label>
+                </div>
+
+                <label class="flex flex-col gap-1.5">
+                    <span class="font-label text-label-md text-on-surface">Food Name</span>
+                    <input class="w-full px-3.5 py-2.5 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none" id="f-name" maxlength="120" placeholder="e.g., Grilled Chicken Salad" required="" type="text"/>
+                </label>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Calories</span>
+                        <input class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums" id="f-cal" max="100000" min="1" placeholder="350" required="" type="number"/>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Protein (g)</span>
+                        <input class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums" id="f-pro" max="100000" min="0" placeholder="28" required="" type="number"/>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Carbs (g)</span>
+                        <input class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums" id="f-carb" max="100000" min="0" placeholder="30" required="" type="number"/>
+                    </label>
+
+                    <label class="flex flex-col gap-1.5">
+                        <span class="font-label text-label-md text-on-surface">Fats (g)</span>
+                        <input class="w-full px-3 py-2 rounded-DEFAULT bg-surface border border-border-subtle font-body text-body-md tabular-nums" id="f-fat" max="100000" min="0" placeholder="12" required="" type="number"/>
+                    </label>
+                </div>
+            </div>
+
+            <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-surface-subtle border-t border-border-subtle">
+                <button class="px-4 py-2 rounded-DEFAULT bg-surface text-on-surface border border-border-subtle font-label text-label-lg hover:bg-surface-hover" onclick="document.getElementById('food-modal').close()" type="button">Cancel</button>
+                <button class="px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90" type="submit">Save Food Item</button>
+            </footer>
+        </form>
+    </dialog>
+
+    <dialog class="m-0 mr-auto h-full max-h-full w-72 bg-surface text-on-surface border-r border-border-subtle p-5 backdrop:bg-on-surface/40" id="mobile-nav-drawer">
+        <div class="flex items-center justify-between mb-6">
+            <span class="font-headline text-headline-sm text-on-surface">HealthSync</span>
+            <button aria-label="Close menu" class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover" onclick="document.getElementById('mobile-nav-drawer').close()" type="button">
+                <span aria-hidden="true" class="material-symbols-outlined text-headline-sm">close</span>
+            </button>
+        </div>
+
+        <nav class="flex flex-col gap-1">
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="index.html">Overview</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="activity-tracker.html">Activity Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="fitness-goals.html">Fitness Goals</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="bmi-calculator.html">BMI Calculator</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg" href="nutrition-tracker.html">Nutrition Tracker</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="workout-planner.html">Workout Planner</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="progress-reports.html">Progress Reports</a>
+            <a class="px-3 py-2.5 rounded-DEFAULT text-on-surface-muted font-label text-label-lg" href="settings.html">Settings</a>
+        </nav>
+    </dialog>
+
+    <div aria-live="polite" class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-on-surface text-surface font-label text-label-md shadow-lg" id="toast" role="status"></div>
+
+    <script src="js/common.js"></script>
+    <script src="js/nutrition-tracker.js"></script>
+    <script src="js/connect.js"></script>
+</body>
+</html>

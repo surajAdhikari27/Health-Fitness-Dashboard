@@ -1,0 +1,713 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Workout Planner — HealthSync</title>
+
+    <style>
+        .material-symbols-outlined {
+            display:inline-block;
+            width:1em;
+            height:1em;
+            line-height:1!important;
+            vertical-align:middle;
+        }
+
+        dialog::backdrop {
+            background:rgba(0,0,0,0.5);
+        }
+
+        dialog {
+            max-height:90vh;
+            overflow-y:auto;
+        }
+    </style>
+
+    <link href="style.css" rel="stylesheet"/>
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+
+<div class="min-h-screen flex bg-background text-on-background">
+
+    <!-- SIDEBAR -->
+    <aside class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface border-r border-border-subtle sticky top-0 self-start min-h-screen">
+
+        <div class="p-6 flex flex-col gap-8">
+
+            <a class="flex items-center gap-3" href="index.html">
+
+                <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                    <span class="material-symbols-outlined">ecg_heart</span>
+                </div>
+
+                <span class="font-headline text-headline-sm text-on-surface">
+                    HealthSync
+                </span>
+
+            </a>
+
+
+            <nav class="flex flex-col gap-1">
+
+                <a class="nav-link" href="index.html">Overview</a>
+                <a class="nav-link" href="activity-tracker.html">Activity Tracker</a>
+                <a class="nav-link" href="fitness-goals.html">Fitness Goals</a>
+                <a class="nav-link" href="bmi-calculator.html">BMI Calculator</a>
+                <a class="nav-link" href="nutrition-tracker.html">Nutrition Tracker</a>
+
+                <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-md bg-secondary text-on-secondary font-label text-label-lg"
+                   href="workout-planner.html">
+
+                    <span class="material-symbols-outlined">fitness_center</span>
+                    Workout Planner
+
+                </a>
+
+                <a class="nav-link" href="progress-reports.html">Progress Reports</a>
+                <a class="nav-link" href="settings.html">Settings</a>
+
+            </nav>
+
+        </div>
+
+
+        <!-- PROFILE -->
+        <div class="p-4 border-t border-border-subtle flex items-center gap-3">
+
+            <img
+                class="profile-avatar w-10 h-10 rounded-full object-cover border border-border-subtle"
+                src="assets/alex-morgan-avatar.jpg"
+                alt="Profile"
+            />
+
+            <div class="min-w-0">
+
+                <p class="profile-name font-title text-title-md text-on-surface truncate">
+                    Alex Morgan
+                </p>
+
+                <p class="font-body text-body-sm text-on-surface-muted">
+                    Pro Wellness
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+
+    <!-- MAIN -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+
+        <!-- HEADER -->
+        <header class="h-16 bg-surface border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+
+            <div class="flex items-center gap-3">
+
+                <button
+                    class="lg:hidden w-9 h-9 rounded-md"
+                    onclick="document.getElementById('mobile-nav-drawer').showModal()"
+                    type="button">
+
+                    <span class="material-symbols-outlined">menu</span>
+
+                </button>
+
+                <div>
+
+                    <div class="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                        <span>HealthSync</span>
+                        <span>/</span>
+                        <span class="text-primary">Workout Planner</span>
+                    </div>
+
+                    <h1 class="font-headline text-headline-sm text-on-surface">
+                        Workout Planner
+                    </h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="flex items-center gap-3">
+
+                <img
+                    class="profile-avatar w-8 h-8 rounded-full object-cover border border-border-subtle"
+                    src="assets/alex-morgan-avatar.jpg"
+                    alt="Profile"
+                />
+
+                <a href="settings.html"
+                   class="profile-name hidden sm:inline font-label text-label-md text-on-surface">
+                    Alex Morgan
+                </a>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- WORKOUT CONTENT -->
+        <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+
+            <!-- PAGE HEADING -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+
+                <div>
+
+                    <h2 class="font-headline text-headline-lg text-on-surface">
+                        Weekly Workout Schedule
+                    </h2>
+
+                    <p class="font-body text-body-md text-on-surface-muted">
+                        Plan routines, balance training load, and track completed sessions.
+                    </p>
+
+                </div>
+
+
+                <button
+                    class="inline-flex items-center gap-2 px-4 py-2.5 rounded-md bg-primary text-on-primary font-label"
+                    onclick="openWorkoutModal()"
+                    type="button">
+
+                    <span class="material-symbols-outlined">add</span>
+                    Schedule Workout
+
+                </button>
+
+            </div>
+
+
+
+            <!-- WEEKLY CALENDAR -->
+            <section class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm">
+
+                <div class="grid grid-cols-7 gap-2 text-center">
+
+                    <div class="p-3 rounded-md bg-surface-subtle">
+                        <p>Mon</p>
+                        <p class="font-title text-title-md">23</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+                    </div>
+
+                    <div class="p-3 rounded-md bg-surface-subtle">
+                        <p>Tue</p>
+                        <p class="font-title text-title-md">24</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+                    </div>
+
+                    <div class="p-3 rounded-md bg-surface-subtle">
+                        <p>Wed</p>
+                        <p class="font-title text-title-md">25</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+                    </div>
+
+                    <div class="p-3 rounded-md bg-surface-subtle">
+                        <p>Thu</p>
+                        <p class="font-title text-title-md">26</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+                    </div>
+
+                    <div class="p-3 rounded-md bg-surface-subtle">
+                        <p>Fri</p>
+                        <p class="font-title text-title-md">27</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-border-strong"></span>
+                    </div>
+
+                    <div class="p-3 rounded-md bg-secondary border border-primary">
+                        <p class="text-primary">Sat</p>
+                        <p class="font-title text-title-md text-primary">28</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-primary"></span>
+                    </div>
+
+                    <div class="p-3 rounded-md bg-surface-subtle">
+                        <p>Sun</p>
+                        <p class="font-title text-title-md">29</p>
+                        <span class="inline-block w-2 h-2 rounded-full bg-accent"></span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- CATEGORY FILTERS -->
+            <div class="flex flex-wrap items-center gap-2">
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-primary text-on-primary"
+                    onclick="filterCategory('All',this)" type="button">
+                    All
+                </button>
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle"
+                    onclick="filterCategory('Running',this)" type="button">
+                    Running
+                </button>
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle"
+                    onclick="filterCategory('Walking',this)" type="button">
+                    Walking
+                </button>
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle"
+                    onclick="filterCategory('Cycling',this)" type="button">
+                    Cycling
+                </button>
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle"
+                    onclick="filterCategory('Strength Training',this)" type="button">
+                    Strength Training
+                </button>
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle"
+                    onclick="filterCategory('Yoga',this)" type="button">
+                    Yoga
+                </button>
+
+                <button class="cat-pill px-3.5 py-1.5 rounded-full bg-surface border border-border-subtle"
+                    onclick="filterCategory('Cardio',this)" type="button">
+                    Cardio
+                </button>
+
+            </div>
+
+
+
+            <!-- UPCOMING WORKOUTS -->
+            <section class="flex flex-col gap-4">
+
+                <h3 class="font-headline text-headline-md text-on-surface">
+                    Upcoming Workouts
+                </h3>
+
+                <div
+                    id="upcoming-grid"
+                    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+                </div>
+
+            </section>
+
+
+
+            <!-- COMPLETED WORKOUTS -->
+            <section class="flex flex-col gap-4">
+
+                <h3 class="font-headline text-headline-md text-on-surface">
+                    Completed Workouts
+                </h3>
+
+                <div
+                    id="completed-grid"
+                    class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 items-stretch">
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+</div>
+
+
+
+<!-- SCHEDULE / EDIT WORKOUT MODAL -->
+<dialog
+    id="workout-modal"
+    class="w-full max-w-lg rounded-lg bg-surface text-on-surface border border-border-subtle shadow-xl p-0">
+
+    <form onsubmit="saveWorkout(event)">
+
+        <header class="flex items-start justify-between px-6 py-5 border-b border-border-subtle">
+
+            <div>
+
+                <h2 id="w-modal-title" class="font-headline text-headline-sm">
+                    Schedule Workout
+                </h2>
+
+                <p class="font-body text-body-sm text-on-surface-muted">
+                    Add or update a planned training session.
+                </p>
+
+            </div>
+
+            <button
+                type="button"
+                onclick="document.getElementById('workout-modal').close()">
+
+                <span class="material-symbols-outlined">close</span>
+
+            </button>
+
+        </header>
+
+
+        <div class="p-6 flex flex-col gap-4">
+
+            <input id="w-edit-idx" type="hidden" value="-1"/>
+
+
+            <label class="flex flex-col gap-1.5">
+
+                <span>Workout Name</span>
+
+                <input
+                    id="w-name"
+                    maxlength="120"
+                    required
+                    type="text"
+                    placeholder="e.g. Morning Running"
+                    class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-border-subtle"/>
+
+            </label>
+
+
+
+            <div class="grid grid-cols-2 gap-4">
+
+                <label class="flex flex-col gap-1.5">
+
+                    <span>Category</span>
+
+                    <select id="w-cat"
+                        class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-border-subtle">
+
+                        <option>Running</option>
+                        <option>Walking</option>
+                        <option>Cycling</option>
+                        <option>Strength Training</option>
+                        <option>Yoga</option>
+                        <option>Cardio</option>
+
+                    </select>
+
+                </label>
+
+
+                <label class="flex flex-col gap-1.5">
+
+                    <span>Difficulty</span>
+
+                    <select id="w-diff"
+                        class="w-full px-3.5 py-2.5 rounded-md bg-surface border border-border-subtle">
+
+                        <option>Beginner</option>
+                        <option>Intermediate</option>
+                        <option>Advanced</option>
+
+                    </select>
+
+                </label>
+
+            </div>
+
+
+
+            <div class="grid grid-cols-3 gap-3">
+
+                <label class="flex flex-col gap-1.5">
+
+                    <span>Duration (min)</span>
+
+                    <input
+                        id="w-dur"
+                        type="number"
+                        min="5"
+                        required
+                        placeholder="40"
+                        class="w-full px-3 py-2 rounded-md bg-surface border border-border-subtle"/>
+
+                </label>
+
+
+                <label class="flex flex-col gap-1.5">
+
+                    <span>Est. kcal</span>
+
+                    <input
+                        id="w-cal"
+                        type="number"
+                        min="10"
+                        required
+                        placeholder="320"
+                        class="w-full px-3 py-2 rounded-md bg-surface border border-border-subtle"/>
+
+                </label>
+
+
+                <label class="flex flex-col gap-1.5">
+
+                    <span>Date</span>
+
+                    <input
+                        id="w-date"
+                        type="date"
+                        required
+                        class="w-full px-3 py-2 rounded-md bg-surface border border-border-subtle"/>
+
+                </label>
+
+            </div>
+
+        </div>
+
+
+        <footer class="flex items-center justify-end gap-3 px-6 py-4 bg-surface-subtle border-t border-border-subtle">
+
+            <button
+                type="button"
+                onclick="document.getElementById('workout-modal').close()"
+                class="px-4 py-2 rounded-md bg-surface border border-border-subtle">
+
+                Cancel
+
+            </button>
+
+
+            <button
+                type="submit"
+                class="px-4 py-2 rounded-md bg-primary text-on-primary">
+
+                Save Plan
+
+            </button>
+
+        </footer>
+
+    </form>
+
+</dialog>
+
+
+
+<!-- WORKOUT DETAIL MODAL -->
+<dialog
+    id="workout-detail-modal"
+    aria-labelledby="wd-title"
+    class="w-full max-w-xl rounded-lg bg-surface text-on-surface border border-border-subtle shadow-xl p-0">
+
+    <div class="flex flex-col">
+
+
+        <!-- WORKOUT IMAGE -->
+        <div class="relative aspect-video w-full overflow-hidden bg-surface-subtle">
+
+            <img
+                id="wd-img"
+                src="assets/workout-morning-running.jpg"
+                alt="Workout"
+                class="w-full h-full object-cover"/>
+
+
+            <button
+                class="absolute top-3 right-3 w-9 h-9 rounded-full bg-surface text-on-surface flex items-center justify-center"
+                onclick="document.getElementById('workout-detail-modal').close()"
+                type="button">
+
+                <span class="material-symbols-outlined">close</span>
+
+            </button>
+
+        </div>
+
+
+
+        <div class="p-6 flex flex-col gap-4">
+
+
+            <div class="flex items-center justify-between gap-3">
+
+                <span id="wd-cat"
+                    class="px-3 py-1 rounded-full bg-secondary text-on-secondary">
+                    Running
+                </span>
+
+                <span id="wd-diff"
+                    class="px-3 py-1 rounded-full bg-surface-subtle text-on-surface-muted">
+                    Intermediate
+                </span>
+
+            </div>
+
+
+
+            <div>
+
+                <h2 id="wd-title" class="font-headline text-headline-md">
+                    Morning Running
+                </h2>
+
+                <p id="wd-desc" class="font-body text-body-md text-on-surface-muted mt-1.5"></p>
+
+            </div>
+
+
+
+            <!-- WORKOUT DETAILS -->
+            <div class="grid grid-cols-3 gap-3 p-4 rounded-md bg-surface-subtle border border-border-subtle">
+
+                <div>
+                    <p class="font-label text-label-sm text-on-surface-muted">
+                        Duration
+                    </p>
+
+                    <p id="wd-dur" class="font-title text-title-md">
+                        35 min
+                    </p>
+                </div>
+
+
+                <div>
+                    <p class="font-label text-label-sm text-on-surface-muted">
+                        Est. Burn
+                    </p>
+
+                    <p id="wd-cal" class="font-title text-title-md">
+                        340 kcal
+                    </p>
+                </div>
+
+
+                <div>
+                    <p class="font-label text-label-sm text-on-surface-muted">
+                        Equipment
+                    </p>
+
+                    <p id="wd-equip" class="font-title text-title-md">
+                        Running Shoes
+                    </p>
+                </div>
+
+            </div>
+
+
+
+            <!-- BUTTONS -->
+            <div class="flex items-center justify-end gap-3 pt-2">
+
+                <button
+                    class="px-4 py-2.5 rounded-md bg-surface border border-border-subtle"
+                    onclick="document.getElementById('workout-detail-modal').close()"
+                    type="button">
+
+                    Close
+
+                </button>
+
+
+                <button
+                    id="detail-start"
+                    onclick="startSelectedWorkout()"
+                    type="button"
+                    class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-primary text-on-primary">
+
+                    <span class="material-symbols-outlined">play_arrow</span>
+
+                    <span>Start Workout</span>
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</dialog>
+
+
+
+<!-- MOBILE NAVIGATION -->
+<dialog
+    id="mobile-nav-drawer"
+    class="m-0 mr-auto h-full max-h-full w-72 bg-surface text-on-surface border-r border-border-subtle p-5">
+
+    <div class="flex items-center justify-between mb-6">
+
+        <span class="font-headline text-headline-sm">
+            HealthSync
+        </span>
+
+        <button
+            onclick="document.getElementById('mobile-nav-drawer').close()"
+            type="button">
+
+            <span class="material-symbols-outlined">close</span>
+
+        </button>
+
+    </div>
+
+
+    <nav class="flex flex-col gap-3">
+
+        <a href="index.html">Overview</a>
+        <a href="activity-tracker.html">Activity Tracker</a>
+        <a href="fitness-goals.html">Fitness Goals</a>
+        <a href="bmi-calculator.html">BMI Calculator</a>
+        <a href="nutrition-tracker.html">Nutrition Tracker</a>
+        <a href="workout-planner.html">Workout Planner</a>
+        <a href="progress-reports.html">Progress Reports</a>
+        <a href="settings.html">Settings</a>
+
+    </nav>
+
+</dialog>
+
+
+
+<!-- TOAST -->
+<div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-on-surface text-surface shadow-lg">
+</div>
+
+
+
+<!-- JAVASCRIPT -->
+<script src="js/common.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    var settings = loadData("settings", {});
+
+    if (settings.name) {
+        document.querySelectorAll(".profile-name").forEach(function(el) {
+            el.textContent = settings.name;
+        });
+    }
+
+    if (settings.gender) {
+        var image = settings.gender === "male"
+            ? "https://randomuser.me/api/portraits/men/1.jpg"
+            : settings.gender === "female"
+                ? "https://randomuser.me/api/portraits/women/1.jpg"
+                : "assets/alex-morgan-avatar.jpg";
+
+        document.querySelectorAll(".profile-avatar").forEach(function(el) {
+            el.src = image;
+        });
+    }
+
+});
+</script>
+
+<script src="js/workout-planner.js"></script>
+<script src="js/connect.js"></script>
+</body>
+</html>

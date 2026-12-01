@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+
+    <title>Dashboard Overview — HealthSync</title>
+
+    <style>
+        .material-symbols-outlined,
+        .material-symbols-rounded,
+        .material-symbols-sharp,
+        .material-icons {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
+
+    <link href="style.css" rel="stylesheet" />
+</head>
+
+<body class="bg-background text-on-background font-body antialiased">
+
+    <div class="min-h-[1024px] flex bg-background text-on-background">
+
+        <!-- Desktop Sidebar -->
+        <aside
+            class="hidden lg:flex lg:w-64 lg:shrink-0 flex-col justify-between bg-surface border-r border-border-subtle min-h-[1024px] sticky top-0 self-start">
+
+            <div class="p-6 flex flex-col gap-8">
+
+                <a class="flex items-center gap-3" href="index.html">
+                    <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">ecg_heart</span>
+                    </div>
+
+                    <span class="font-headline text-headline-sm text-on-surface">
+                        HealthSync
+                    </span>
+                </a>
+
+                <nav aria-label="Primary Navigation" class="flex flex-col gap-1">
+
+                    <a aria-current="page"
+                        class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg transition-colors duration-state-change"
+                        href="index.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">dashboard</span>
+                        <span>Overview</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="activity-tracker.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">directions_run</span>
+                        <span>Activity Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="fitness-goals.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">flag</span>
+                        <span>Fitness Goals</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="bmi-calculator.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">monitor_weight</span>
+                        <span>BMI Calculator</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="nutrition-tracker.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">restaurant</span>
+                        <span>Nutrition Tracker</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="workout-planner.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">fitness_center</span>
+                        <span>Workout Planner</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="progress-reports.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">bar_chart</span>
+                        <span>Progress Reports</span>
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3.5 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface font-label text-label-lg transition-colors duration-state-change"
+                        href="settings.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">settings</span>
+                        <span>Settings</span>
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="p-4 border-t border-border-subtle flex flex-col gap-3">
+
+                <div class="flex items-center gap-3 px-2">
+                    <img alt="Alex Morgan"
+                        class="w-10 h-10 rounded-full object-cover border border-border-subtle"
+                        src="assets/alex-morgan-avatar.jpg" />
+
+                    <div class="min-w-0">
+                        <p class="font-title text-title-md text-on-surface truncate">
+                            Alex Morgan
+                        </p>
+                        <p class="font-body text-body-sm text-on-surface-muted truncate">
+                            Pro Wellness
+                        </p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+
+                    <a class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted hover:text-on-surface hover:bg-surface-hover font-label text-label-md transition-colors duration-state-change"
+                        href="settings.html">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-body-md">manage_accounts</span>
+                        <span>Account</span>
+                    </a>
+
+                    <button
+                        class="flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted hover:text-danger hover:bg-danger-container font-label text-label-md transition-colors duration-state-change"
+                        onclick="signOut()" type="button">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-body-md">logout</span>
+                        <span>Logout</span>
+                    </button>
+
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Area -->
+        <div class="flex-1 flex flex-col min-w-0">
+
+            <!-- Top Navigation Bar -->
+            <header
+                class="h-16 bg-surface border-b border-border-subtle px-4 lg:px-8 flex items-center justify-between gap-4 sticky top-0 z-20">
+
+                <div class="flex items-center gap-3 min-w-0">
+
+                    <button aria-label="Open navigation menu"
+                        class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-on-surface hover:bg-surface-hover"
+                        onclick="document.getElementById('mobile-nav-drawer').showModal()" type="button">
+                        <span aria-hidden="true" class="material-symbols-outlined">menu</span>
+                    </button>
+
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1.5 font-label text-label-md text-on-surface-muted">
+                            <span>HealthSync</span>
+                            <span>/</span>
+                            <span class="text-primary">Overview</span>
+                        </div>
+
+                        <h1 class="font-headline text-headline-sm text-on-surface leading-tight">
+                            Dashboard Overview
+                        </h1>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3">
+
+                    <div class="hidden md:block w-64">
+                        <div class="relative flex items-center">
+                            <span aria-hidden="true"
+                                class="material-symbols-outlined text-on-surface-muted absolute left-3 pointer-events-none text-headline-sm">search</span>
+
+                            <input aria-label="Search HealthSync"
+                                class="w-full pl-9 pr-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface border border-border-subtle font-body text-body-sm placeholder:text-muted focus:bg-surface focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none"
+                                placeholder="Search metrics, workouts..." type="search" />
+                        </div>
+                    </div>
+
+                    <span
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-DEFAULT bg-surface-subtle text-on-surface-muted font-label text-label-md tabular-nums">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-body-md">calendar_today</span>
+                        <span>Nov 28, 2026</span>
+                    </span>
+
+                    <!-- Notification Dropdown -->
+                    <div class="relative">
+
+                        <button aria-label="Notifications"
+                            class="relative inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover hover:text-on-surface transition-colors"
+                            onclick="toggleDropdown('notif-menu')" type="button">
+                            <span aria-hidden="true" class="material-symbols-outlined">notifications</span>
+                            <span
+                                class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary"></span>
+                        </button>
+
+                        <div class="hidden absolute right-0 mt-2 w-80 bg-surface border border-border-subtle rounded-lg shadow-lg p-4 z-30"
+                            id="notif-menu">
+
+                            <div class="flex items-center justify-between pb-3 border-b border-border-subtle">
+                                <span class="font-title text-title-md text-on-surface">
+                                    Notifications
+                                </span>
+
+                                <button class="font-label text-label-md text-primary hover:underline"
+                                    onclick="toggleDropdown('notif-menu'); showToast('All notifications marked read')"
+                                    type="button">
+                                    Mark all read
+                                </button>
+                            </div>
+
+                            <ul class="divide-y divide-border-subtle mt-1">
+
+                                <li class="py-2.5 flex items-start gap-2.5">
+                                    <span aria-hidden="true"
+                                        class="material-symbols-outlined text-primary text-headline-sm mt-0.5">water_drop</span>
+
+                                    <div>
+                                        <p class="font-body text-body-sm text-on-surface">
+                                            Hydration reminder: 700 ml left to reach your 2.5 L goal.
+                                        </p>
+                                        <p class="font-label text-label-sm text-on-surface-muted mt-0.5">
+                                            18m ago
+                                        </p>
+                                    </div>
+                                </li>
+
+                                <li class="py-2.5 flex items-start gap-2.5">
+                                    <span aria-hidden="true"
+                                        class="material-symbols-outlined text-primary text-headline-sm mt-0.5">fitness_center</span>
+
+                                    <div>
+                                        <p class="font-body text-body-sm text-on-surface">
+                                            Evening Strength &amp; Core scheduled at 5:30 PM.
+                                        </p>
+                                        <p class="font-label text-label-sm text-on-surface-muted mt-0.5">
+                                            2h ago
+                                        </p>
+                                    </div>
+                                </li>
+
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Profile Dropdown -->
+                    <div class="relative">
+
+                        <button
+                            class="flex items-center gap-2 p-1 pr-2 rounded-full hover:bg-surface-hover transition-colors"
+                            onclick="toggleDropdown('profile-menu')" type="button">
+
+                            <img alt="Alex Morgan"
+                                class="w-8 h-8 rounded-full object-cover border border-border-subtle"
+                                src="assets/alex-morgan-avatar.jpg" />
+
+                            <span class="hidden sm:inline font-label text-label-md text-on-surface">
+                                Alex
+                            </span>
+
+                            <span aria-hidden="true"
+                                class="material-symbols-outlined text-body-md text-on-surface-muted">expand_more</span>
+                        </button>
+
+                        <div class="hidden absolute right-0 mt-2 w-48 bg-surface border border-border-subtle rounded-lg shadow-lg py-1.5 z-30"
+                            id="profile-menu">
+
+                            <a class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-on-surface hover:bg-surface-hover"
+                                href="settings.html">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined text-body-md text-on-surface-muted">person</span>
+                                <span>Profile &amp; Targets</span>
+                            </a>
+
+                            <a class="flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-on-surface hover:bg-surface-hover"
+                                href="progress-reports.html">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined text-body-md text-on-surface-muted">assessment</span>
+                                <span>Progress Reports</span>
+                            </a>
+
+                            <div class="my-1 border-t border-border-subtle"></div>
+
+                            <button
+                                class="w-full flex items-center gap-2.5 px-4 py-2 font-body text-body-sm text-danger hover:bg-danger-container text-left"
+                                onclick="signOut()" type="button">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined text-body-md">logout</span>
+                                <span>Logout</span>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Main Content -->
+            <main class="flex-1 p-4 lg:p-8 max-w-7xl w-full mx-auto flex flex-col gap-6">
+
+                <!-- Dashboard Hero Section -->
+                <section
+                    class="relative rounded-lg overflow-hidden border border-border-subtle shadow-sm min-h-64 flex items-center bg-on-surface">
+
+                    <img alt="Athlete training in a sunlit modern gym"
+                        class="absolute inset-0 w-full h-full object-cover object-right"
+                        src="assets/hero-gym-banner.jpg" />
+
+                    <div
+                        class="absolute inset-0 bg-on-surface/75 sm:bg-transparent sm:bg-gradient-to-r sm:from-on-surface/95 sm:via-on-surface/80 sm:to-transparent">
+                    </div>
+
+                    <div class="relative z-10 p-6 sm:p-10 max-w-xl flex flex-col items-start gap-4">
+
+                        <span
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md">
+                            <span aria-hidden="true"
+                                class="material-symbols-outlined text-body-sm">bolt</span>
+                            <span>Personal Wellness Studio</span>
+                        </span>
+
+                        <div class="flex flex-col gap-1.5">
+                            <h2 class="font-display text-display-lg-mobile sm:text-display-lg text-surface">
+                                Your Health. Your Journey.
+                            </h2>
+
+                            <p class="font-body text-body-md text-surface/90">
+                                Small steps today, stronger you tomorrow.
+                            </p>
+                        </div>
+
+                        <a class="inline-flex items-center gap-2 px-5 py-2.5 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors"
+                            href="workout-planner.html">
+                            <span>Explore Your Fitness</span>
+                            <span aria-hidden="true"
+                                class="material-symbols-outlined text-headline-sm">arrow_forward</span>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- Welcome Section -->
+                <section
+                    class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
+
+                    <div class="flex flex-col gap-1">
+
+                        <div class="flex flex-wrap items-center gap-2.5">
+                            <h2 class="font-headline text-headline-lg text-on-surface">
+                                Good Morning, Alex!
+                            </h2>
+
+                            <span
+                                class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary text-on-secondary font-label text-label-md">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined text-body-sm">local_fire_department</span>
+                                <span>6-day active streak</span>
+                            </span>
+                        </div>
+
+                        <p class="font-body text-body-md text-on-surface-muted">
+                            Here's your health overview for today. Consistency beats intensity—you're 73% toward your
+                            step goal.
+                        </p>
+
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
+
+                        <select aria-label="Select date range"
+                            class="px-3.5 py-2 rounded-DEFAULT bg-surface-subtle text-on-surface border border-border-subtle font-label text-label-md focus:border-primary focus:ring-2 focus:ring-secondary focus:outline-none"
+                            id="overview-date-select" onchange="updateDayView(this.value)">
+
+                            <option value="today">Today · Nov 28, 2026</option>
+                            <option value="yesterday">Yesterday · Nov 27, 2026</option>
+
+                        </select>
+
+                        <a class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-DEFAULT bg-primary text-on-primary font-label text-label-lg hover:opacity-90 transition-colors duration-state-change"
+                            href="activity-tracker.html">
+                            <span aria-hidden="true"
+                                class="material-symbols-outlined text-headline-sm">add</span>
+                            <span>Log Activity</span>
+                        </a>
+
+                    </div>
+                </section>
+
+                <!-- Daily Statistics Cards -->
+                <section aria-label="Daily Statistics"
+                    class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 lg:gap-6 items-stretch">
+
+                    <!-- Steps Taken (Circular Progress) -->
+                    <article
+                        class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+
+                        <div class="flex items-start justify-between gap-3">
+
+                            <div>
+                                <p class="font-label text-label-md text-on-surface-muted">
+                                    Steps Taken
+                                </p>
+
+                                <p class="font-stat text-stat-lg text-on-surface tabular-nums mt-1"
+                                    id="stat-steps">
+                                    7,250
+                                </p>
+
+                                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                                    Goal: 10,000 steps
+                                </p>
+                            </div>
+
+                            <div class="relative w-14 h-14 flex items-center justify-center shrink-0">
+
+                                <svg aria-hidden="true" class="w-14 h-14 -rotate-90" viewbox="0 0 56 56">
+                                    <circle class="text-secondary" cx="28" cy="28" fill="none" r="22"
+                                        stroke="currentColor" stroke-width="5"></circle>
+
+                                    <circle class="text-primary" cx="28" cy="28" fill="none" id="ring-steps"
+                                        r="22" stroke="currentColor" stroke-dasharray="138.2"
+                                        stroke-dashoffset="37.3" stroke-linecap="round" stroke-width="5"></circle>
+                                </svg>
+
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined text-primary text-headline-sm absolute">
+                                    directions_walk
+                                </span>
+
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-3 border-t border-border-subtle">
+                            <span class="font-label text-label-md text-primary tabular-nums" id="pct-steps">
+                                73% completed
+                            </span>
+
+                            <span class="font-label text-label-md text-primary tabular-nums">
+                                +8% vs yesterday
+                            </span>
+                        </div>
+
+                    </article>
+
+                    <!-- Calories Burned (Progress Bar) -->
+                    <article
+                        class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+
+                        <div class="flex items-start justify-between gap-3">
+
+                            <div>
+                                <p class="font-label text-label-md text-on-surface-muted">
+                                    Calories Burned
+                                </p>
+
+                                <p class="font-stat text-stat-lg text-on-surface tabular-nums mt-1"
+                                    id="stat-cals">
+                                    420
+                                    <span class="font-body text-body-md text-on-surface-muted">kcal</span>
+                                </p>
+
+                                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                                    Goal: 600 kcal
+                                </p>
+                            </div>
+
+                            <span
+                                class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-warning-container text-on-warning-container shrink-0">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined">local_fire_department</span>
+                            </span>
+
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+
+                            <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                                <div class="h-full rounded-full bg-primary" id="bar-cals" style="width: 70%;"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="font-label text-label-md text-primary tabular-nums" id="pct-cals">
+                                    70% completed
+                                </span>
+
+                                <span class="font-label text-label-md text-primary tabular-nums">
+                                    +12% vs yesterday
+                                </span>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Active Minutes -->
+                    <article
+                        class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+
+                        <div class="flex items-start justify-between gap-3">
+
+                            <div>
+                                <p class="font-label text-label-md text-on-surface-muted">
+                                    Active Minutes
+                                </p>
+
+                                <p class="font-stat text-stat-lg text-on-surface tabular-nums mt-1"
+                                    id="stat-mins">
+                                    45
+                                    <span class="font-body text-body-md text-on-surface-muted">min</span>
+                                </p>
+
+                                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                                    Goal: 60 minutes
+                                </p>
+                            </div>
+
+                            <span
+                                class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-secondary text-on-secondary shrink-0">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined">timer</span>
+                            </span>
+
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+
+                            <div class="w-full h-2.5 rounded-full bg-surface-subtle overflow-hidden">
+                                <div class="h-full rounded-full bg-primary" id="bar-mins" style="width: 75%;"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="font-label text-label-md text-primary tabular-nums" id="pct-mins">
+                                    75% completed
+                                </span>
+
+                                <span class="font-label text-label-md text-primary tabular-nums">
+                                    +5 min vs yesterday
+                                </span>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Water Intake -->
+                    <article
+                        class="bg-surface border border-border-subtle rounded-lg p-5 shadow-sm flex flex-col justify-between gap-4 h-full">
+
+                        <div class="flex items-start justify-between gap-3">
+
+                            <div>
+                                <p class="font-label text-label-md text-on-surface-muted">
+                                    Water Intake
+                                </p>
+
+                                <p class="font-stat text-stat-lg text-on-surface tabular-nums mt-1"
+                                    id="stat-water">
+                                    1.8
+                                    <span class="font-body text-body-md text-on-surface-muted">L</span>
+                                </p>
+
+                                <p class="font-body text-body-sm text-on-surface-muted tabular-nums">
+                                    Goal: 2.5 liters
+                                </p>
+                            </div>
+
+                            <button
+                                class="inline-flex items-center justify-center w-11 h-11 rounded-md bg-secondary text-on-secondary hover:bg-accent transition-colors shrink-0"
+                                onclick="addWater()" title="Add 250 ml" type="button">
+                                <span aria-hidden="true"
+                                    class="material-symbols-outlined">water_drop</span>
+                            </button>
+
+                        </div>
+
+                        <div class="flex flex-col gap-2">
+
+                            <div aria-hidden="true" class="grid grid-cols-5 gap-1.5">
+                                <div class="h-2.5 rounded-full bg-primary"></div>
+                                <div class="h-2.5 rounded-full bg-primary"></div>
+                                <div class="h-2.5 rounded-full bg-primary"></div>
+                                <div class="h-2.5 rounded-full bg-accent"></div>
+                                <div class="h-2.5 rounded-full bg-surface-subtle"></div>
+                            </div>
+
+                            <div class="flex items-center justify-between">
+                                <span class="font-label text-label-md text-primary tabular-nums" id="pct-water">
+                                    72% completed
+                                </span>
+
+                                <span class="font-label text-label-md text-primary tabular-nums">
+                                    +0.3 L vs yesterday
+                                </span>
+                            </div>
+
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- Weekly Activity Analytics + Health Metrics -->
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-6 items-start">
+
+                    <!-- Weekly Activity Analytics (2 cols) -->
+                    <section
+                        class="xl:col-span-2 bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-5">
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+
+                            <div>
+                                <h2 class="font-headline text-headline-md text-on-surface">
+                                    Weekly Activity Analytics
+                                </h2>
+
+                                <p class="font-body text-body-sm text-on-surface-muted">
+                                    Daily performance compared against your 10,000-step target
+                                </p>
+                            </div>
+
+                            <div
+                                class="inline-flex p-1 rounded-DEFAULT bg-surface-subtle border border-border-subtle self-start">
+
+                                <button
+                                    class="chart-tab px-3 py-1 rounded-sm bg-surface text-primary shadow-sm font-label text-label-md"
+                                    onclick="switchChartMetric('steps', this)" type="button">
+                                    Steps
+                                </button>
+
+                                <button
+                                    class="chart-tab px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md"
+                                    onclick="switchChartMetric('calories', this)" type="button">
+                                    Calories
+                                </button>
+
+                                <button
+                                    class="chart-tab px-3 py-1 rounded-sm text-on-surface-muted hover:text-on-surface font-label text-label-md"
+                                    onclick="switchChartMetric('minutes', this)" type="button">
+                                    Minutes
+                                </button>
+
+                            </div>
+                        </div>
+
+                        <div class="relative pt-4">
+
+                            <div class="hidden absolute top-0 right-4 px-3 py-1.5 rounded-DEFAULT bg-on-surface text-surface font-label text-label-md shadow-md pointer-events-none z-10 tabular-nums"
+                                id="chart-tooltip">
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-3 items-end h-56 pt-6 pb-2 border-b border-border-subtle relative"
+                                id="weekly-chart">
+
+                                <!-- Target dashed line -->
+                                <div class="absolute left-0 right-0 border-t border-dashed border-primary/50 pointer-events-none"
+                                    style="bottom: 78%;">
+                                    <span
+                                        class="font-label text-label-sm text-primary bg-surface px-1.5 -mt-2.5 inline-block">
+                                        Target: 10k
+                                    </span>
+                                </div>
+
+                                <!-- Bars rendered by JS -->
+
+                            </div>
+
+                            <div class="grid grid-cols-7 gap-3 pt-2 text-center">
+                                <span class="font-label text-label-md text-on-surface-muted">Mon</span>
+                                <span class="font-label text-label-md text-on-surface-muted">Tue</span>
+                                <span class="font-label text-label-md text-on-surface-muted">Wed</span>
+                                <span class="font-label text-label-md text-on-surface-muted">Thu</span>
+                                <span class="font-label text-label-md text-on-surface-muted">Fri</span>
+                                <span class="font-label text-label-md text-primary font-semibold">Sat</span>
+                                <span class="font-label text-label-md text-on-surface-muted">Sun</span>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <!-- Health Metrics (1 col) -->
+                    <section
+                        class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-4">
+
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-headline text-headline-md text-on-surface">
+                                Health Metrics
+                            </h2>
+
+                            <span
+                                class="px-2.5 py-0.5 rounded-full bg-surface-subtle text-on-surface-muted font-label text-label-sm border border-border-subtle">
+                                Demo Data
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-3">
+
+                            <div
+                                class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex items-center justify-between gap-3">
+
+                                <div class="flex items-center gap-3">
+
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface text-primary border border-border-subtle">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">monitor_weight</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-label text-label-md text-on-surface-muted">
+                                            Current BMI
+                                        </p>
+
+                                        <p class="font-title text-title-md text-on-surface tabular-nums">
+                                            22.6
+                                            <span class="font-body text-body-sm text-primary">Normal</span>
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="font-label text-label-md text-primary tabular-nums">
+                                    -0.2
+                                </span>
+                            </div>
+
+                            <div
+                                class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex items-center justify-between gap-3">
+
+                                <div class="flex items-center gap-3">
+
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface text-primary border border-border-subtle">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">scale</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-label text-label-md text-on-surface-muted">
+                                            Weight
+                                        </p>
+
+                                        <p class="font-title text-title-md text-on-surface tabular-nums">
+                                            71.5 kg
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="font-label text-label-md text-primary tabular-nums">
+                                    -0.6 kg
+                                </span>
+                            </div>
+
+                            <div
+                                class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex items-center justify-between gap-3">
+
+                                <div class="flex items-center gap-3">
+
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface text-danger border border-border-subtle">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">favorite</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-label text-label-md text-on-surface-muted">
+                                            Resting Heart Rate
+                                        </p>
+
+                                        <p class="font-title text-title-md text-on-surface tabular-nums">
+                                            64 bpm
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="font-label text-label-md text-primary tabular-nums">
+                                    Optimal
+                                </span>
+                            </div>
+
+                            <div
+                                class="p-3.5 rounded-md bg-surface-subtle border border-border-subtle flex items-center justify-between gap-3">
+
+                                <div class="flex items-center gap-3">
+
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-DEFAULT bg-surface text-primary border border-border-subtle">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">bedtime</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-label text-label-md text-on-surface-muted">
+                                            Sleep Duration
+                                        </p>
+
+                                        <p class="font-title text-title-md text-on-surface tabular-nums">
+                                            7h 40m
+                                        </p>
+                                    </div>
+
+                                </div>
+
+                                <span class="font-label text-label-md text-on-surface-muted tabular-nums">
+                                    +20m
+                                </span>
+                            </div>
+
+                        </div>
+                    </section>
+
+                </div>
+
+                <!-- Bottom Grid: Today's Activity Timeline + Fitness Goal Summary -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
+
+                    <!-- Today's Activity Timeline -->
+                    <section
+                        class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col gap-4 h-full">
+
+                        <div class="flex items-center justify-between">
+                            <h2 class="font-headline text-headline-md text-on-surface">
+                                Today's Activity Timeline
+                            </h2>
+
+                            <a class="font-label text-label-md text-primary hover:underline"
+                                href="activity-tracker.html">
+                                View all
+                            </a>
+                        </div>
+
+                        <ol class="flex flex-col divide-y divide-border-subtle">
+
+                            <li class="py-3 flex items-center justify-between gap-4">
+
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-on-secondary shrink-0">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">directions_walk</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-title text-title-md text-on-surface">
+                                            Morning Walk
+                                        </p>
+
+                                        <p class="font-body text-body-sm text-on-surface-muted">
+                                            20 minutes · Outdoor
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span class="font-label text-label-md text-on-surface-muted tabular-nums">
+                                    7:00 AM
+                                </span>
+                            </li>
+
+                            <li class="py-3 flex items-center justify-between gap-4">
+
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle text-on-surface-muted shrink-0">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">egg_alt</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-title text-title-md text-on-surface">
+                                            Breakfast
+                                        </p>
+
+                                        <p class="font-body text-body-sm text-on-surface-muted">
+                                            Oatmeal, berries &amp; Greek yogurt · 410 kcal
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span class="font-label text-label-md text-on-surface-muted tabular-nums">
+                                    9:30 AM
+                                </span>
+                            </li>
+
+                            <li class="py-3 flex items-center justify-between gap-4">
+
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle text-on-surface-muted shrink-0">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">lunch_dining</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-title text-title-md text-on-surface">
+                                            Lunch
+                                        </p>
+
+                                        <p class="font-body text-body-sm text-on-surface-muted">
+                                            Grilled salmon quinoa bowl · 580 kcal
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span class="font-label text-label-md text-on-surface-muted tabular-nums">
+                                    1:00 PM
+                                </span>
+                            </li>
+
+                            <li class="py-3 flex items-center justify-between gap-4">
+
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-secondary text-on-secondary shrink-0">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">fitness_center</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-title text-title-md text-on-surface">
+                                            Evening Workout
+                                        </p>
+
+                                        <p class="font-body text-body-sm text-on-surface-muted">
+                                            30 minutes · Strength &amp; Core
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span class="font-label text-label-md text-on-surface-muted tabular-nums">
+                                    5:30 PM
+                                </span>
+                            </li>
+
+                            <li class="py-3 flex items-center justify-between gap-4">
+
+                                <div class="flex items-center gap-3">
+                                    <span
+                                        class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-subtle text-on-surface-muted shrink-0">
+                                        <span aria-hidden="true"
+                                            class="material-symbols-outlined text-headline-sm">bedtime</span>
+                                    </span>
+
+                                    <div>
+                                        <p class="font-title text-title-md text-on-surface">
+                                            Sleep Schedule
+                                        </p>
+
+                                        <p class="font-body text-body-sm text-on-surface-muted">
+                                            8h target wind-down reminder
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <span class="font-label text-label-md text-on-surface-muted tabular-nums">
+                                    10:30 PM
+                                </span>
+                            </li>
+
+                        </ol>
+                    </section>
+
+                    <!-- Fitness Goal Summary -->
+                    <section
+                        class="bg-surface border border-border-subtle rounded-lg p-6 shadow-sm flex flex-col justify-between gap-5 h-full">
+
+                        <div class="flex items-center justify-between">
+
+                            <div>
+                                <h2 class="font-headline text-headline-md text-on-surface">
+                                    Fitness Goal Summary
+                                </h2>
+
+                                <p class="font-body text-body-sm text-on-surface-muted">
+                                    Active daily and weekly targets
+                                </p>
+                            </div>
+
+                            <a class="font-label text-label-md text-primary hover:underline"
+                                href="fitness-goals.html">
+                                Manage goals
+                            </a>
+                        </div>
+
+                        <div class="flex flex-col gap-5">
+
+                            <div
+                                class="p-4 rounded-md bg-surface-subtle border border-border-subtle flex flex-col gap-2.5">
+
+                                <div class="flex items-center justify-between">
+                                    <span class="font-title text-title-md text-on-surface">
+                                        Daily Steps
+                                    </span>
+
+                                    <span class="font-label text-label-md text-primary tabular-nums">
+                                        7,250 / 10,000 (73%)
+                                    </span>
+                                </div>
+
+                                <div class="w-full h-2.5 rounded-full bg-surface overflow-hidden">
+                                    <div class="h-full rounded-full bg-primary" style="width: 73%;"></div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="p-4 rounded-md bg-surface-subtle border border-border-subtle flex flex-col gap-2.5">
+
+                                <div class="flex items-center justify-between">
+                                    <span class="font-title text-title-md text-on-surface">
+                                        Weekly Workouts
+                                    </span>
+
+                                    <span class="font-label text-label-md text-primary tabular-nums">
+                                        4 / 5 sessions (80%)
+                                    </span>
+                                </div>
+
+                                <div class="w-full h-2.5 rounded-full bg-surface overflow-hidden">
+                                    <div class="h-full rounded-full bg-primary" style="width: 80%;"></div>
+                                </div>
+                            </div>
+
+                            <div
+                                class="p-4 rounded-md bg-surface-subtle border border-border-subtle flex flex-col gap-2.5">
+
+                                <div class="flex items-center justify-between">
+                                    <span class="font-title text-title-md text-on-surface">
+                                        Daily Water Intake
+                                    </span>
+
+                                    <span class="font-label text-label-md text-primary tabular-nums">
+                                        1.8 / 2.5 L (72%)
+                                    </span>
+                                </div>
+
+                                <div class="w-full h-2.5 rounded-full bg-surface overflow-hidden">
+                                    <div class="h-full rounded-full bg-primary" style="width: 72%;"></div>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="pt-3 border-t border-border-subtle flex items-center justify-between">
+
+                            <span class="font-body text-body-sm text-on-surface-muted">
+                                Overall goal completion this week
+                            </span>
+
+                            <span
+                                class="px-2.5 py-1 rounded-full bg-secondary text-on-secondary font-label text-label-md tabular-nums">
+                                75% On Track
+                            </span>
+
+                        </div>
+                    </section>
+
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <dialog
+        class="m-0 mr-auto h-full max-h-full w-72 bg-surface text-on-surface border-r border-border-subtle p-0 backdrop:bg-on-surface/40"
+        id="mobile-nav-drawer">
+
+        <div class="flex flex-col justify-between min-h-[1024px] p-5">
+
+            <div class="flex flex-col gap-6">
+
+                <div class="flex items-center justify-between">
+
+                    <div class="flex items-center gap-2.5">
+                        <div
+                            class="w-8 h-8 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                            <span aria-hidden="true"
+                                class="material-symbols-outlined text-headline-sm">ecg_heart</span>
+                        </div>
+
+                        <span class="font-headline text-headline-sm text-on-surface">
+                            HealthSync
+                        </span>
+                    </div>
+
+                    <button aria-label="Close menu"
+                        class="w-8 h-8 rounded-DEFAULT flex items-center justify-center text-on-surface-muted hover:bg-surface-hover"
+                        onclick="document.getElementById('mobile-nav-drawer').close()" type="button">
+                        <span aria-hidden="true"
+                            class="material-symbols-outlined text-headline-sm">close</span>
+                    </button>
+
+                </div>
+
+                <nav class="flex flex-col gap-1">
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT bg-secondary text-on-secondary font-label text-label-lg"
+                        href="index.html">
+                        Overview
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="activity-tracker.html">
+                        Activity Tracker
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="fitness-goals.html">
+                        Fitness Goals
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="bmi-calculator.html">
+                        BMI Calculator
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="nutrition-tracker.html">
+                        Nutrition Tracker
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="workout-planner.html">
+                        Workout Planner
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="progress-reports.html">
+                        Progress Reports
+                    </a>
+
+                    <a class="flex items-center gap-3 px-3 py-2.5 rounded-DEFAULT text-on-surface-muted hover:bg-surface-hover font-label text-label-lg"
+                        href="settings.html">
+                        Settings
+                    </a>
+
+                </nav>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Toast -->
+    <div aria-live="polite"
+        class="hidden fixed bottom-6 right-6 z-50 px-4 py-3 rounded-md bg-on-surface text-surface font-label text-label-md shadow-lg"
+        id="toast" role="status">
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/index.js"></script>
+    <script src="js/connect.js"></script>
+
+</body>
+
+</html>

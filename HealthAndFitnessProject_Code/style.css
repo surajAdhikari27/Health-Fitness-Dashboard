@@ -1,0 +1,1872 @@
+
+/* =========================================================
+   HEALTHSYNC — COMPLETE STYLESHEET
+   Clean, responsive, green wellness dashboard
+   ========================================================= */
+
+/* 1. FONTS & DESIGN VARIABLES */
+
+@font-face {
+    font-family: Inter;
+    src: url("assets/inter.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Material Symbols Outlined";
+    src: url("assets/icons.woff2") format("woff2");
+    font-weight: 100 700;
+    font-display: block;
+}
+
+:root {
+    --primary: #176B52;
+    --primary-dark: #10543F;
+    --primary-light: #DCEFE5;
+
+    --background: #F7F9F7;
+    --surface: #FFFFFF;
+    --surface-subtle: #F1F5F2;
+    --surface-hover: #EBF1ED;
+
+    --text: #202B27;
+    --text-muted: #5E6A64;
+
+    --border: #E7ECE8;
+    --border-strong: #CFD8D2;
+
+    --success: #21865E;
+    --success-light: #E5F5EC;
+
+    --danger: #C03939;
+    --danger-light: #FDECEC;
+
+    --warning: #C26D1F;
+    --warning-light: #FEF3E2;
+
+    --accent: #A8DCC0;
+
+    --radius-sm: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.07);
+    --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.10);
+
+    --transition: 0.2s ease;
+}
+
+
+/* 2. GLOBAL RESET */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+p {
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    background: transparent;
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+ul {
+    list-style: none;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+}
+
+::selection {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+}
+
+
+/* 3. SCROLLBAR */
+
+::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #C8D4CC;
+    border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #91A69A;
+}
+
+
+/* 4. TYPOGRAPHY */
+
+.font-body,
+.font-display,
+.font-headline,
+.font-label,
+.font-stat,
+.font-title {
+    font-family: Inter, Arial, sans-serif;
+}
+
+.font-semibold {
+    font-weight: 600;
+}
+
+.text-xs {
+    font-size: 12px;
+    line-height: 16px;
+}
+
+.text-body-sm {
+    font-size: 13px;
+    line-height: 18px;
+}
+
+.text-body-md {
+    font-size: 14px;
+    line-height: 20px;
+}
+
+.text-label-sm {
+    font-size: 11px;
+    line-height: 14px;
+    font-weight: 500;
+}
+
+.text-label-md {
+    font-size: 12px;
+    line-height: 16px;
+    font-weight: 500;
+}
+
+.text-label-lg {
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 500;
+}
+
+.text-title-md {
+    font-size: 15px;
+    line-height: 22px;
+    font-weight: 600;
+}
+
+.text-headline-sm {
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+.text-headline-md {
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+.text-headline-lg {
+    font-size: 26px;
+    line-height: 32px;
+    font-weight: 700;
+}
+
+.text-display-lg {
+    font-size: 36px;
+    line-height: 44px;
+    font-weight: 700;
+}
+
+.text-display-lg-mobile {
+    font-size: 28px;
+    line-height: 34px;
+    font-weight: 700;
+}
+
+.text-stat-md {
+    font-size: 24px;
+    line-height: 30px;
+    font-weight: 700;
+}
+
+.text-stat-lg {
+    font-size: 30px;
+    line-height: 36px;
+    font-weight: 700;
+}
+
+
+/* 5. BACKGROUND COLORS */
+
+.bg-background {
+    background: var(--background);
+}
+
+.bg-surface {
+    background: var(--surface);
+}
+
+.bg-surface-subtle {
+    background: var(--surface-subtle);
+}
+
+.bg-primary {
+    background: var(--primary);
+}
+
+.bg-secondary {
+    background: var(--primary-light);
+}
+
+.bg-accent {
+    background: var(--accent);
+}
+
+.bg-danger {
+    background: var(--danger);
+}
+
+.bg-danger-container {
+    background: var(--danger-light);
+}
+
+.bg-warning {
+    background: var(--warning);
+}
+
+.bg-warning-container {
+    background: var(--warning-light);
+}
+
+.bg-on-surface {
+    background: var(--text);
+}
+
+.bg-border-strong {
+    background: var(--border-strong);
+}
+
+.bg-secondary\/50 {
+    background: rgba(220, 239, 229, 0.5);
+}
+
+.bg-on-surface\/75 {
+    background: rgba(32, 43, 39, 0.75);
+}
+
+
+/* 6. TEXT COLORS */
+
+.text-primary {
+    color: var(--primary);
+}
+
+.text-on-primary {
+    color: #FFFFFF;
+}
+
+.text-on-secondary {
+    color: var(--primary);
+}
+
+.text-on-surface {
+    color: var(--text);
+}
+
+.text-on-background {
+    color: var(--text);
+}
+
+.text-on-surface-muted {
+    color: var(--text-muted);
+}
+
+.text-surface {
+    color: #FFFFFF;
+}
+
+.text-surface-subtle {
+    color: var(--surface-subtle);
+}
+
+.text-accent {
+    color: var(--accent);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-warning {
+    color: var(--warning);
+}
+
+.text-secondary {
+    color: var(--primary-light);
+}
+
+.text-on-accent {
+    color: #16382C;
+}
+
+.text-on-danger-container {
+    color: #7F1D1D;
+}
+
+.text-on-warning-container {
+    color: #7C4310;
+}
+
+.text-border-subtle {
+    color: var(--border);
+}
+
+.text-surface\/90 {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+
+/* 7. DISPLAY & FLEXBOX */
+
+.block {
+    display: block;
+}
+
+.inline {
+    display: inline;
+}
+
+.inline-block {
+    display: inline-block;
+}
+
+.inline-flex {
+    display: inline-flex;
+}
+
+.flex {
+    display: flex;
+}
+
+.grid {
+    display: grid;
+}
+
+.hidden {
+    display: none;
+}
+
+.flex-1 {
+    flex: 1 1 0%;
+}
+
+.flex-col {
+    flex-direction: column;
+}
+
+.flex-row {
+    flex-direction: row;
+}
+
+.flex-wrap {
+    flex-wrap: wrap;
+}
+
+.shrink-0 {
+    flex-shrink: 0;
+}
+
+.items-center {
+    align-items: center;
+}
+
+.items-start {
+    align-items: flex-start;
+}
+
+.items-end {
+    align-items: flex-end;
+}
+
+.items-baseline {
+    align-items: baseline;
+}
+
+.items-stretch {
+    align-items: stretch;
+}
+
+.justify-between {
+    justify-content: space-between;
+}
+
+.justify-center {
+    justify-content: center;
+}
+
+.justify-end {
+    justify-content: flex-end;
+}
+
+.self-start {
+    align-self: flex-start;
+}
+
+.self-auto {
+    align-self: auto;
+}
+
+
+/* 8. GRID */
+
+.grid-cols-1 {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+}
+
+.grid-cols-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.grid-cols-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.grid-cols-5 {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.grid-cols-7 {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.lg\:grid-cols-12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+}
+
+
+/* 9. GAP & SPACING */
+
+.gap-1 {
+    gap: 4px;
+}
+
+.gap-1\.5 {
+    gap: 6px;
+}
+
+.gap-2 {
+    gap: 8px;
+}
+
+.gap-2\.5 {
+    gap: 10px;
+}
+
+.gap-3 {
+    gap: 12px;
+}
+
+.gap-4 {
+    gap: 16px;
+}
+
+.gap-5 {
+    gap: 20px;
+}
+
+.gap-6 {
+    gap: 24px;
+}
+
+.gap-8 {
+    gap: 32px;
+}
+
+.m-0 {
+    margin: 0;
+}
+
+.mx-auto {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.mr-auto {
+    margin-right: auto;
+}
+
+.mb-6 {
+    margin-bottom: 24px;
+}
+
+.mt-0\.5 {
+    margin-top: 2px;
+}
+
+.mt-1 {
+    margin-top: 4px;
+}
+
+.mt-1\.5 {
+    margin-top: 6px;
+}
+
+.mt-2 {
+    margin-top: 8px;
+}
+
+.mt-3 {
+    margin-top: 12px;
+}
+
+.-mt-2\.5 {
+    margin-top: -10px;
+}
+
+.my-1 {
+    margin-top: 4px;
+    margin-bottom: 4px;
+}
+
+
+/* 10. PADDING */
+
+.p-0 {
+    padding: 0;
+}
+
+.p-1 {
+    padding: 4px;
+}
+
+.p-1\.5 {
+    padding: 6px;
+}
+
+.p-3 {
+    padding: 12px;
+}
+
+.p-3\.5 {
+    padding: 14px;
+}
+
+.p-4 {
+    padding: 16px;
+}
+
+.p-5 {
+    padding: 20px;
+}
+
+.p-6 {
+    padding: 24px;
+}
+
+.px-1\.5 {
+    padding-left: 6px;
+    padding-right: 6px;
+}
+
+.px-2 {
+    padding-left: 8px;
+    padding-right: 8px;
+}
+
+.px-2\.5 {
+    padding-left: 10px;
+    padding-right: 10px;
+}
+
+.px-3 {
+    padding-left: 12px;
+    padding-right: 12px;
+}
+
+.px-3\.5 {
+    padding-left: 14px;
+    padding-right: 14px;
+}
+
+.px-4 {
+    padding-left: 16px;
+    padding-right: 16px;
+}
+
+.px-5 {
+    padding-left: 20px;
+    padding-right: 20px;
+}
+
+.px-6 {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.py-0\.5 {
+    padding-top: 2px;
+    padding-bottom: 2px;
+}
+
+.py-1 {
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.py-1\.5 {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.py-2 {
+    padding-top: 8px;
+    padding-bottom: 8px;
+}
+
+.py-2\.5 {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.py-3 {
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.py-3\.5 {
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+.py-4 {
+    padding-top: 16px;
+    padding-bottom: 16px;
+}
+
+.py-5 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+.pt-2 {
+    padding-top: 8px;
+}
+
+.pt-3 {
+    padding-top: 12px;
+}
+
+.pt-4 {
+    padding-top: 16px;
+}
+
+.pt-5 {
+    padding-top: 20px;
+}
+
+.pt-6 {
+    padding-top: 24px;
+}
+
+.pb-2 {
+    padding-bottom: 8px;
+}
+
+.pb-3 {
+    padding-bottom: 12px;
+}
+
+.pb-4 {
+    padding-bottom: 16px;
+}
+
+.pl-9 {
+    padding-left: 36px;
+}
+
+.pr-2 {
+    padding-right: 8px;
+}
+
+.pr-3 {
+    padding-right: 12px;
+}
+
+
+/* 11. WIDTH & HEIGHT */
+
+.w-full {
+    width: 100%;
+}
+
+.w-2 {
+    width: 8px;
+}
+
+.w-3 {
+    width: 12px;
+}
+
+.w-5 {
+    width: 20px;
+}
+
+.w-8 {
+    width: 32px;
+}
+
+.w-9 {
+    width: 36px;
+}
+
+.w-10 {
+    width: 40px;
+}
+
+.w-11 {
+    width: 44px;
+}
+
+.w-14 {
+    width: 56px;
+}
+
+.w-16 {
+    width: 64px;
+}
+
+.w-36 {
+    width: 144px;
+}
+
+.w-40 {
+    width: 160px;
+}
+
+.w-48 {
+    width: 192px;
+}
+
+.w-64 {
+    width: 256px;
+}
+
+.w-72 {
+    width: 288px;
+}
+
+.w-80 {
+    width: 320px;
+}
+
+.h-full {
+    height: 100%;
+}
+
+.h-2 {
+    height: 8px;
+}
+
+.h-2\.5 {
+    height: 10px;
+}
+
+.h-3 {
+    height: 12px;
+}
+
+.h-3\.5 {
+    height: 14px;
+}
+
+.h-5 {
+    height: 20px;
+}
+
+.h-8 {
+    height: 32px;
+}
+
+.h-9 {
+    height: 36px;
+}
+
+.h-10 {
+    height: 40px;
+}
+
+.h-11 {
+    height: 44px;
+}
+
+.h-14 {
+    height: 56px;
+}
+
+.h-16 {
+    height: 64px;
+}
+
+.h-36 {
+    height: 144px;
+}
+
+.h-40 {
+    height: 160px;
+}
+
+.h-44 {
+    height: 176px;
+}
+
+.h-48 {
+    height: 192px;
+}
+
+.h-52 {
+    height: 208px;
+}
+
+.h-56 {
+    height: 224px;
+}
+
+.max-w-10 {
+    max-width: 40px;
+}
+
+.max-w-4xl {
+    max-width: 896px;
+}
+
+.max-w-7xl {
+    max-width: 1280px;
+}
+
+.max-w-lg {
+    max-width: 512px;
+}
+
+.max-w-xl {
+    max-width: 576px;
+}
+
+.min-w-0 {
+    min-width: 0;
+}
+
+.min-w-\[520px\] {
+    min-width: 520px;
+}
+
+.min-h-60 {
+    min-height: 240px;
+}
+
+.min-h-64 {
+    min-height: 256px;
+}
+
+.min-h-\[1024px\] {
+    min-height: 1024px;
+}
+
+.max-h-full {
+    max-height: 100%;
+}
+
+
+/* 12. BORDERS */
+
+.border {
+    border: 1px solid var(--border);
+}
+
+.border-b {
+    border-bottom: 1px solid var(--border);
+}
+
+.border-t {
+    border-top: 1px solid var(--border);
+}
+
+.border-r {
+    border-right: 1px solid var(--border);
+}
+
+.border-border-subtle {
+    border-color: var(--border);
+}
+
+.border-border-strong {
+    border-color: var(--border-strong);
+}
+
+.border-primary {
+    border-color: var(--primary);
+}
+
+.border-primary\/50 {
+    border-color: rgba(23, 107, 82, 0.5);
+}
+
+.border-dashed {
+    border-style: dashed;
+}
+
+.border-collapse {
+    border-collapse: collapse;
+}
+
+.divide-y > * + * {
+    border-top: 1px solid var(--border);
+}
+
+.divide-border-subtle > * + * {
+    border-color: var(--border);
+}
+
+
+/* 13. BORDER RADIUS */
+
+.rounded-DEFAULT {
+    border-radius: 10px;
+}
+
+.rounded-sm {
+    border-radius: var(--radius-sm);
+}
+
+.rounded-md {
+    border-radius: var(--radius-md);
+}
+
+.rounded-lg {
+    border-radius: var(--radius-lg);
+}
+
+.rounded-full {
+    border-radius: 9999px;
+}
+
+.rounded-t-md {
+    border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
+
+/* 14. SHADOWS */
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+.shadow-xl {
+    box-shadow: 0 20px 25px rgba(0, 0, 0, 0.12);
+}
+
+
+/* 15. POSITIONING */
+
+.relative {
+    position: relative;
+}
+
+.absolute {
+    position: absolute;
+}
+
+.fixed {
+    position: fixed;
+}
+
+.sticky {
+    position: sticky;
+}
+
+.inset-0 {
+    inset: 0;
+}
+
+.top-0 {
+    top: 0;
+}
+
+.top-1\.5 {
+    top: 6px;
+}
+
+.top-3 {
+    top: 12px;
+}
+
+.bottom-6 {
+    bottom: 24px;
+}
+
+.left-0 {
+    left: 0;
+}
+
+.left-3 {
+    left: 12px;
+}
+
+.right-0 {
+    right: 0;
+}
+
+.right-1\.5 {
+    right: 6px;
+}
+
+.right-3 {
+    right: 12px;
+}
+
+.right-4 {
+    right: 16px;
+}
+
+.right-6 {
+    right: 24px;
+}
+
+.z-10 {
+    z-index: 10;
+}
+
+.z-20 {
+    z-index: 20;
+}
+
+.z-30 {
+    z-index: 30;
+}
+
+.z-50 {
+    z-index: 50;
+}
+
+
+/* 16. IMAGES & OVERFLOW */
+
+.object-cover {
+    object-fit: cover;
+}
+
+.object-right {
+    object-position: right;
+}
+
+.overflow-hidden {
+    overflow: hidden;
+}
+
+.overflow-x-auto {
+    overflow-x: auto;
+}
+
+.aspect-video {
+    aspect-ratio: 16 / 9;
+}
+
+.aspect-\[4\/3\] {
+    aspect-ratio: 4 / 3;
+}
+
+.truncate {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.whitespace-nowrap {
+    white-space: nowrap;
+}
+
+.tabular-nums {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* 17. SIDEBAR NAVIGATION */
+
+.nav-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 14px;
+    margin-bottom: 4px;
+    border-radius: var(--radius-md);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.nav-link:hover {
+    background: var(--surface-subtle);
+    color: var(--primary);
+}
+
+.nav-link.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.nav-link .material-symbols-outlined {
+    font-size: 21px;
+}
+
+
+/* 18. BUTTONS */
+
+button {
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        border-color var(--transition),
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+button:hover:not(:disabled) {
+    opacity: 0.96;
+}
+
+.bg-primary.text-on-primary:hover {
+    background: var(--primary-dark);
+}
+
+button:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+}
+
+
+/* 19. FORMS */
+
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 13px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    outline: none;
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition);
+}
+
+/* Preserve space for the icon in search inputs. */
+input.pl-9:not([type="checkbox"]):not([type="radio"]) {
+    padding-left: 40px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #89948E;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #AABBB0;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 82, 0.10);
+}
+
+input[type="date"] {
+    cursor: pointer;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--primary);
+}
+
+
+/* 20. CARDS */
+
+.card,
+.workout-card,
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    transition:
+        box-shadow var(--transition),
+        transform var(--transition);
+}
+
+.card:hover,
+.stat-card:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.workout-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-md);
+}
+
+
+/* 21. PROFILE IMAGES */
+
+.profile-avatar,
+#settings-avatar-preview {
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--surface-subtle);
+    border: 2px solid var(--border);
+}
+
+.profile-avatar {
+    flex-shrink: 0;
+}
+
+#settings-avatar-preview {
+    width: 64px;
+    height: 64px;
+}
+
+
+/* 22. WORKOUT CATEGORY PILLS */
+
+.cat-pill {
+    padding: 8px 15px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 500;
+    transition: var(--transition);
+}
+
+.cat-pill:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    background: var(--primary-light);
+}
+
+.cat-pill.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+
+/* 23. WORKOUT TIMER */
+
+#workout-timer-modal {
+    width: min(92%, 450px);
+    max-width: 450px;
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-lg);
+}
+
+#workout-timer-modal::backdrop {
+    background: rgba(16, 35, 27, 0.65);
+    backdrop-filter: blur(4px);
+}
+
+#workout-timer {
+    font-size: 38px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    font-variant-numeric: tabular-nums;
+    color: var(--primary);
+}
+
+#timer-status {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+#pause-workout-btn {
+    min-width: 100px;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+}
+
+
+/* 24. DIALOGS & MODALS */
+
+dialog {
+    color: var(--text);
+    margin: auto;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+dialog:not([open]) {
+    display: none;
+}
+
+dialog::backdrop {
+    background: rgba(32, 43, 39, 0.48);
+    backdrop-filter: blur(2px);
+}
+
+dialog form {
+    width: 100%;
+}
+
+
+/* 25. TOAST NOTIFICATIONS */
+
+#toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 100;
+    max-width: min(400px, calc(100vw - 32px));
+    padding: 13px 20px;
+    border-radius: 10px;
+    background: var(--text);
+    color: white;
+    box-shadow: var(--shadow-lg);
+    animation: toastIn 0.25s ease;
+}
+
+#toast.hidden {
+    display: none;
+}
+
+@keyframes toastIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* 26. SEARCH RESULTS & EMPTY STATES */
+
+.search-results {
+    position: absolute;
+    top: 42px;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    padding: 8px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+}
+
+.search-results a {
+    display: block;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+}
+
+.search-results a:hover {
+    background: var(--primary-light);
+}
+
+.empty-message {
+    padding: 24px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+
+/* 27. HOVER UTILITIES */
+
+.hover\:bg-accent:hover {
+    background: var(--accent);
+}
+
+.hover\:bg-danger-container:hover {
+    background: var(--danger-light);
+}
+
+.hover\:bg-surface:hover {
+    background: var(--surface);
+}
+
+.hover\:bg-surface-hover:hover {
+    background: var(--surface-hover);
+}
+
+.hover\:bg-surface-subtle:hover {
+    background: var(--surface-subtle);
+}
+
+.hover\:border-primary:hover {
+    border-color: var(--primary);
+}
+
+.hover\:opacity-90:hover {
+    opacity: 0.9;
+}
+
+.hover\:text-danger:hover {
+    color: var(--danger);
+}
+
+.hover\:text-on-surface:hover {
+    color: var(--text);
+}
+
+.hover\:text-primary:hover {
+    color: var(--primary);
+}
+
+.hover\:underline:hover {
+    text-decoration: underline;
+}
+
+.group:hover .group-hover\:bg-primary {
+    background: var(--primary);
+}
+
+.group:hover .group-hover\:scale-105 {
+    transform: scale(1.05);
+}
+
+
+/* 28. FOCUS UTILITIES */
+
+.focus\:bg-surface:focus {
+    background: var(--surface);
+}
+
+.focus\:border-primary:focus {
+    border-color: var(--primary);
+}
+
+.focus\:outline-none:focus {
+    outline: none;
+}
+
+.focus\:ring-2:focus {
+    outline: 2px solid var(--primary-light);
+    outline-offset: 1px;
+}
+
+.focus\:ring-primary:focus {
+    outline-color: var(--primary);
+}
+
+.focus\:ring-secondary:focus {
+    outline-color: var(--primary-light);
+}
+
+
+/* 29. MISCELLANEOUS */
+
+.cursor-pointer {
+    cursor: pointer;
+}
+
+.pointer-events-none {
+    pointer-events: none;
+}
+
+.leading-tight {
+    line-height: 1.25;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.text-left {
+    text-align: left;
+}
+
+.text-right {
+    text-align: right;
+}
+
+.fill-current {
+    fill: currentColor;
+}
+
+.-rotate-90 {
+    transform: rotate(-90deg);
+}
+
+.-translate-x-1\/2 {
+    transform: translateX(-50%);
+}
+
+.transition-colors {
+    transition:
+        background-color 120ms,
+        color 120ms,
+        border-color 120ms;
+}
+
+.transition-transform {
+    transition: transform 220ms;
+}
+
+.placeholder\:text-muted::placeholder {
+    color: #78847E;
+}
+
+.material-symbols-outlined {
+    font-family: "Material Symbols Outlined";
+    font-weight: normal;
+    font-style: normal;
+    font-size: 24px;
+    display: inline-block;
+    line-height: 1;
+    white-space: nowrap;
+    direction: ltr;
+    font-feature-settings: "liga";
+}
+
+
+/* 30. RESPONSIVE DESIGN — SMALL DEVICES */
+
+@media (max-width: 639px) {
+    main {
+        padding: 16px !important;
+    }
+
+    .min-h-\[1024px\] {
+        min-height: 100vh;
+    }
+
+    .grid-cols-2,
+    .grid-cols-3,
+    .grid-cols-4,
+    .grid-cols-5 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .grid-cols-7 {
+        gap: 3px;
+    }
+
+    .grid-cols-7 > * {
+        padding: 7px 2px;
+        font-size: 10px;
+    }
+
+    .text-display-lg {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    #toast {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+    }
+
+    #workout-timer-modal {
+        padding: 20px;
+    }
+
+    #workout-timer {
+        font-size: 32px;
+    }
+
+    dialog {
+        max-width: calc(100% - 24px);
+    }
+}
+
+
+/* 31. RESPONSIVE DESIGN — TABLETS */
+
+@media (min-width: 640px) {
+    .sm\:bg-gradient-to-r {
+        background-image: linear-gradient(
+            to right,
+            #202b27f2,
+            #202b27cc,
+            transparent
+        );
+    }
+
+    .sm\:bg-transparent {
+        background: transparent;
+    }
+
+    .sm\:flex-row {
+        flex-direction: row;
+    }
+
+    .sm\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .sm\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .sm\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .sm\:inline {
+        display: inline;
+    }
+
+    .sm\:inline-flex {
+        display: inline-flex;
+    }
+
+    .sm\:items-center {
+        align-items: center;
+    }
+
+    .sm\:p-10 {
+        padding: 40px;
+    }
+
+    .sm\:self-auto {
+        align-self: auto;
+    }
+
+    .sm\:text-display-lg {
+        font-size: 36px;
+        line-height: 44px;
+        font-weight: 700;
+    }
+
+    .sm\:text-right {
+        text-align: right;
+    }
+}
+
+@media (min-width: 768px) {
+    .md\:block {
+        display: block;
+    }
+
+    .md\:flex-row {
+        flex-direction: row;
+    }
+
+    .md\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .md\:items-center {
+        align-items: center;
+    }
+
+    .grid-cols-7 {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+    }
+}
+
+
+/* 32. RESPONSIVE DESIGN — DESKTOP */
+
+@media (min-width: 1024px) {
+    .lg\:flex {
+        display: flex;
+    }
+
+    .lg\:hidden {
+        display: none;
+    }
+
+    .lg\:shrink-0 {
+        flex-shrink: 0;
+    }
+
+    .lg\:w-64 {
+        width: 256px;
+    }
+
+    .lg\:p-8 {
+        padding: 32px;
+    }
+
+    .lg\:px-8 {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
+
+    .lg\:gap-6 {
+        gap: 24px;
+    }
+
+    .lg\:grid-cols-2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .lg\:grid-cols-12 {
+        grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .lg\:col-span-4 {
+        grid-column: span 4 / span 4;
+    }
+
+    .lg\:col-span-5 {
+        grid-column: span 5 / span 5;
+    }
+
+    .lg\:col-span-7 {
+        grid-column: span 7 / span 7;
+    }
+
+    .lg\:col-span-8 {
+        grid-column: span 8 / span 8;
+    }
+}
+
+
+/* 33. LARGE DESKTOP */
+
+@media (min-width: 1280px) {
+    .xl\:col-span-2 {
+        grid-column: span 2 / span 2;
+    }
+
+    .xl\:grid-cols-1 {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+
+    .xl\:grid-cols-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .xl\:grid-cols-4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+
+/* 34. REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
