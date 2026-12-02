@@ -444,6 +444,7 @@ function downloadReport() {
     showToast('Report downloaded');
 }
 
+
 document.addEventListener('submit', function (event) {
     var inputs = event.target.querySelectorAll('input[type="text"]');
 
@@ -459,7 +460,6 @@ document.addEventListener('submit', function (event) {
     }
 
 }, true);
-
 
 
 var HS_SETTINGS_KEY = "healthsyncSettings";
@@ -496,7 +496,6 @@ function getAvatarForGender(gender) {
 }
 
 
-
 function tagProfileAvatars() {
     document.querySelectorAll('img[src*="alex-morgan-avatar"]').forEach(function (img) {
         if (img.id === "settings-avatar-preview") {
@@ -509,6 +508,8 @@ function tagProfileAvatars() {
 
 function updateGlobalProfile() {
     tagProfileAvatars();
+
+
     var settings = {
         gender: "male"
     };
@@ -533,6 +534,7 @@ function updateGlobalProfile() {
     document.querySelectorAll(".profile-avatar").forEach(function (img) {
         img.onerror = function () {
             this.onerror = null;
+
 
             this.src = (
                 settings.gender === "male" ||
@@ -566,5 +568,32 @@ window.addEventListener("pageshow", function (event) {
 window.addEventListener("storage", function (event) {
     if (event.key === HS_SETTINGS_KEY) {
         updateGlobalProfile();
+    }
+});
+
+
+function updateHeaderDate() {
+    var text = new Date().toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric"
+    });
+
+    document.querySelectorAll("header span").forEach(function (element) {
+        if (
+            element.children.length === 0 &&
+            /^[A-Z][a-z]{2} \d{1,2}, \d{4}$/.test(element.textContent.trim())
+        ) {
+            element.textContent = text;
+        }
+    });
+}
+
+document.addEventListener("DOMContentLoaded", updateHeaderDate);
+
+
+window.addEventListener("pageshow", function (event) {
+    if (event.persisted) {
+        updateHeaderDate();
     }
 });
